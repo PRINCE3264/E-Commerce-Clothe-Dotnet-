@@ -1,0 +1,352 @@
+﻿
+@{
+    ViewData["Title"] = "Contact Us - ClothShop";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/contact.css" asp-append-version="true" />
+}
+
+<section class="contact-section">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p class="contact-intro">
+            Have questions, feedback, or need assistance? We're here to help!
+            Reach out to our friendly support team through any of the channels below.
+        </p>
+
+        <!-- Success/Error Messages -->
+        <div id="contactAlert" class="alert" style="display: none;">
+            <i class="fas me-2"></i>
+            <span id="alertMessage"></span>
+            <button type="button" class="btn-close" onclick="hideAlert()"></button>
+        </div>
+
+        <div class="contact-container">
+            <!-- Left Column - Contact Info & Map -->
+            <div class="contact-info-sidebar">
+                <h2>Get in Touch</h2>
+
+                <!-- Contact Methods -->
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Visit Our Store</h3>
+                            <p>Palanpur Jakat Naka Bus Stop, Ugat Road</p>
+                            <p>Sima Nagar, Surat, Gujarat 395005</p>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=Palanpur+Jakat+Naka+Bus+Stop,Surat,Gujarat+395005" 
+                               target="_blank" class="contact-link">
+                                <i class="fas fa-directions me-1"></i> Get Directions
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Call Us</h3>
+                            <p>+91 9508604799</p>
+                            <p>Monday - Saturday, 10AM - 8PM</p>
+                          <a href="tel:+919876543210" class="contact-link">
+                                <i class="fas fa-mobile-alt me-1"></i>  Talk to Our Support Team
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <!-- <div class="contact-details">
+                            <h3>Email Us</h3>
+                            <p>vidyarthiprince@gmail.com</p>
+                            <p>prince434@gmail.com</p>
+                            <a href="mailto:hello@clothshop.com?subject=Inquiry from ClothShop&body=Hello team," class="contact-link">
+                                <i class="fas fa-paper-plane me-1"></i> Send Email
+                            </a>
+                        </div> -->
+                        <div class="contact-details">
+                            <h3>Email Us</h3>
+                            <p>vidyarthiprince@gmail.com</p>
+                            <p>princekumarvidyarthi4@gmail.com</p>
+                            <!-- <a href="mailto:vidyarthiprince@gmail.com" class="contact-link"> -->
+                           <a href="https://mail.google.com/mail/?view=cm&to=vidyarthiprince@gmail.com&su=Website Inquiry&body=Hello Prince," 
+   class="contact-link">
+  <i class="fas fa-paper-plane me-1"></i>  Send Email
+</a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Business Hours -->
+                <div class="business-hours">
+                    <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                    <ul class="hours-list" id="hoursList">
+                        <li>
+                            <span class="day">Monday - Saturday</span>
+                            <span class="time">10:00 AM - 8:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="day">Sunday</span>
+                            <span class="time">Closed (Online Only)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Live Map -->
+                <div class="map-container" id="mapSection">
+                    <h3><i class="fas fa-map-marked-alt"></i> Our Location</h3>
+                    <div style="height: 300px; border-radius: 12px; margin-top: 15px; overflow: hidden; border: 1px solid #eee;">
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            frameborder="0" 
+                            style="border:0" 
+                            src="https://www.google.com/maps?q=Palanpur+Jakat+Naka+Bus+Stop,Surat,Gujarat&output=embed" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="mt-3 text-center">
+                        <a href="https://www.mappls.com/place-palanpur+jakat+naka+bus+stop-ugat+road-sima+nagar-surat-gujarat-395005-RWS5HQ@zdata=MjEuMjEwMDkrNzIuNzgyMzY1KzE3K1JXUzVIUSsrbnI=ed"
+                           target="_blank" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-external-link-alt me-2"></i>Open in Mappls
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Social Connect -->
+                <div class="social-connect mt-4">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-link facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-link instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-link twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="social-link linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="social-link youtube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Contact Form -->
+            <div class="contact-form-container">
+                <h2>Send Us a Message</h2>
+                <p class="form-subtitle">Fill out the form below and we'll get back to you as soon as possible.</p>
+
+                <form id="contactForm" class="contact-form" onsubmit="submitContactForm(event)">
+                    <div id="formErrors" class="alert alert-danger" style="display: none;"></div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-user me-1"></i> Full Name *
+                                </label>
+                                <input type="text" id="name" name="name" class="form-control"
+                                       placeholder="Enter your full name" required>
+                                <div class="invalid-feedback">Please enter your full name</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-envelope me-1"></i> Email Address *
+                                </label>
+                                <input type="email" id="email" name="email" class="form-control"
+                                       placeholder="Enter your email address" required>
+                                <div class="invalid-feedback">Please enter a valid email address</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-phone me-1"></i> Phone Number
+                                </label>
+                                <input type="tel" id="phone" name="phone" class="form-control"
+                                       placeholder="Enter your phone number">
+                                <div class="invalid-feedback">Please enter a valid phone number</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-tag me-1"></i> Subject *
+                                </label>
+                                <select id="subject" name="subject" class="form-control" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Order Support">Order Support</option>
+                                    <option value="Returns & Exchanges">Returns & Exchanges</option>
+                                    <option value="Product Information">Product Information</option>
+                                    <option value="Shipping Information">Shipping Information</option>
+                                    <option value="Wholesale Inquiry">Wholesale Inquiry</option>
+                                    <option value="Feedback & Suggestions">Feedback & Suggestions</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a subject</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-comment-dots me-1"></i> Your Message *
+                        </label>
+                        <textarea id="message" name="message" class="form-control" rows="6"
+                                  placeholder="Please describe your inquiry in detail..." required></textarea>
+                        <div class="d-flex justify-content-between mt-1">
+                            <div class="invalid-feedback">Please enter your message</div>
+                            <span class="text-muted small" id="charCount">0/5000 characters</span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-comments me-1"></i> Preferred Contact Method
+                                </label>
+                                <select id="preferredMethod" name="preferredMethod" class="form-control">
+                                    <option value="Email">Email</option>
+                                    <option value="Phone">Phone Call</option>
+                                    <option value="WhatsApp">WhatsApp</option>
+                                    <option value="Any">Any Method</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="form-check mt-4">
+                                    <input type="checkbox" id="subscribeToNewsletter" name="subscribeToNewsletter"
+                                           class="form-check-input" checked />
+                                    <label class="form-check-label" for="subscribeToNewsletter">
+                                        Subscribe to our newsletter for updates and offers
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="privacyPolicy" required>
+                            <label class="form-check-label small" for="privacyPolicy">
+                                I agree to the <a href="/Privacy" class="text-primary">Privacy Policy</a> and
+                                consent to the processing of my personal data.
+                            </label>
+                            <div class="invalid-feedback">You must agree to the privacy policy</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-4">
+                        <button type="submit" class="btn btn-primarys btn-lg w-100" id="submitBtn">
+                            <i class="fas fa-paper-plane me-2"></i> Send Message
+                        </button>
+                        <p class="text-center mt-2 small text-muted">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            Your information is secure and will not be shared with third parties.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions mt-5">
+            <h3 class="text-center mb-4">Need Quick Help?</h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <a href="/Contact/Faq" class="quick-action-card">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h4>FAQ</h4>
+                        <p>Find answers to common questions</p>
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="/Contact/Support" class="quick-action-card">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>Live Chat</h4>
+                        <p>Chat with our support team now</p>
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="/Order/Track" class="quick-action-card">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h4>Track Order</h4>
+                        <p>Check your order status</p>
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="/Account/Profile" class="quick-action-card">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h4>My Account</h4>
+                        <p>View orders and manage account</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Live Chat Widget (Floating) -->
+<div class="live-chat-widget">
+    <button class="chat-toggle" id="chatToggle">
+        <i class="fas fa-comment-dots"></i>
+        <span class="chat-badge">Live</span>
+    </button>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h5><i class="fas fa-headset me-2"></i> Live Chat Support</h5>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-body">
+            <div class="chat-message bot">
+                <div class="avatar">CS</div>
+                <div class="message-content">
+                    <p>Hello! 👋 I'm Clara from ClothShop support. How can I help you today?</p>
+                    <span class="timestamp">Just now</span>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" placeholder="Type your message..." id="chatInput">
+            <button id="chatSend">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/contact.js" asp-append-version="true"></script>
+}

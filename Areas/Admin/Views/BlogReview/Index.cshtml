@@ -1,0 +1,400 @@
+@{
+    ViewData["Title"] = "Community Feedback";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-5 px-lg-5">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeInDown">
+        <div>
+            <h1 class="display-5 fw-bold text-slate-900 mb-1">
+                Community <span class="text-primary">Reviews</span>
+            </h1>
+            <p class="text-muted lead mb-0">Manage and moderate discussion on your journal entries.</p>
+        </div>
+        <div class="d-flex gap-3">
+             <div class="input-group shadow-sm" style="width: 300px;">
+                <span class="input-group-text bg-white border-end-0 ps-3 text-muted"><i class="fas fa-search"></i></span>
+                <input type="text" id="reviewSearch" class="form-control border-start-0 ps-2" placeholder="Search reviews...">
+            </div>
+            <button class="btn btn-white shadow-sm fw-semibold text-primary hover-lift" id="refreshReviews">
+                <i class="fas fa-sync-alt me-2"></i>Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-4 mb-5 animate__animated animate__fadeInUp">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="text-muted fw-bold small text-uppercase letter-spacing-1 mb-1">Total Reviews</p>
+                        <h2 class="fw-bold mb-1 text-slate-900" id="totalReviewsCount">0</h2>
+                        <span class="badge bg-success-subtle text-success rounded-pill px-2 small">
+                            <i class="fas fa-arrow-up me-1"></i>12% this week
+                        </span>
+                    </div>
+                    <div class="avatar-lg bg-primary-subtle text-primary rounded-4 d-flex align-items-center justify-content-center shadow-sm" style="width: 60px; height: 60px;">
+                        <i class="fas fa-comments fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="text-muted fw-bold small text-uppercase letter-spacing-1 mb-1">Avg. Rating</p>
+                        <h2 class="fw-bold mb-1 text-slate-900" id="avgRatingDisplay">0.0</h2>
+                        <div class="small-stars text-warning" id="avgRatingStars"></div>
+                    </div>
+                    <div class="avatar-lg bg-warning-subtle text-warning rounded-4 d-flex align-items-center justify-content-center shadow-sm" style="width: 60px; height: 60px;">
+                        <i class="fas fa-star fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100 bg-primary text-white">
+                <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="text-white text-opacity-75 fw-bold small text-uppercase letter-spacing-1 mb-1">Latest Activity</p>
+                        <h2 class="fw-bold mb-1" id="latestReviewDate">-</h2>
+                         <span class="badge bg-white bg-opacity-25 text-white rounded-pill px-2 small">
+                            <i class="fas fa-circle me-1 small"></i>Live
+                        </span>
+                    </div>
+                    <div class="avatar-lg bg-white bg-opacity-25 text-white rounded-4 d-flex align-items-center justify-content-center shadow-sm" style="width: 60px; height: 60px;">
+                        <i class="fas fa-history fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Content -->
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+        <div class="card-header bg-white border-0 py-4 px-4 px-lg-5 d-flex justify-content-between align-items-center">
+             <h5 class="fw-bold mb-0 text-slate-800">Recent Activity</h5>
+             <div class="dropdown">
+                <button class="btn btn-light btn-sm rounded-pill px-3 dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    Filter by: All
+                </button>
+                <ul class="dropdown-menu border-0 shadow-lg rounded-4">
+                    <li><a class="dropdown-item fw-medium" href="#">All Reviews</a></li>
+                    <li><a class="dropdown-item fw-medium" href="#">5 Stars Only</a></li>
+                    <li><a class="dropdown-item fw-medium" href="#">Recent First</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table align-middle mb-0 table-hover custom-table">
+                <thead class="bg-light text-uppercase small fw-bold text-muted letter-spacing-1">
+                    <tr>
+                        <th class="ps-5 py-3 border-0">Reviewer</th>
+                        <th class="py-3 border-0">Context</th>
+                        <th class="py-3 border-0">Rating</th>
+                        <th class="py-3 border-0" style="width: 35%;">Comment</th>
+                        <th class="py-3 border-0">Status</th>
+                        <th class="py-3 border-0 text-end pe-5">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="reviewTableBody">
+                    <!-- Loaded via JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="reviewEmptyState" class="text-center py-5 d-none">
+            <div class="mb-4">
+                <div class="avatar-xl bg-light rounded-circle d-inline-flex align-items-center justify-content-center text-muted">
+                    <i class="far fa-comments fa-3x"></i>
+                </div>
+            </div>
+            <h4 class="fw-bold text-slate-700">No discussions yet</h4>
+            <p class="text-muted mb-0">When users leave comments on your blog posts, they will appear here.</p>
+        </div>
+        
+        <!-- Pagination (Static for UI) -->
+        <div class="card-footer bg-white border-0 py-4 px-5">
+             <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mb-0 gap-2">
+                    <li class="page-item disabled"><a class="page-link rounded-circle border-0 d-flex align-items-center justify-content-center" href="#" style="width: 36px; height: 36px;"><i class="fas fa-chevron-left"></i></a></li>
+                    <li class="page-item active"><a class="page-link rounded-circle border-0 shadow-sm d-flex align-items-center justify-content-center fw-bold" href="#" style="width: 36px; height: 36px;">1</a></li>
+                    <li class="page-item disabled"><a class="page-link rounded-circle border-0 d-flex align-items-center justify-content-center" href="#" style="width: 36px; height: 36px;"><i class="fas fa-chevron-right"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --slate-900: #0f172a;
+        --slate-800: #1e293b;
+        --slate-700: #334155;
+        --primary-600: #4f46e5;
+        --primary-50: #eef2ff;
+    }
+
+    body {
+        background-color: #f8fafc;
+    }
+
+    .text-slate-900 { color: var(--slate-900); }
+    .text-slate-800 { color: var(--slate-800); }
+    .text-slate-700 { color: var(--slate-700); }
+
+    .bg-primary-subtle { background-color: var(--primary-50); }
+    .text-primary { color: var(--primary-600) !important; }
+
+    .avatar-md { width: 48px; height: 48px; }
+    .avatar-sm { width: 36px; height: 36px; font-size: 0.85rem; }
+    .avatar-xl { width: 100px; height: 100px; }
+
+    .letter-spacing-1 { letter-spacing: 1px; }
+
+    .hover-lift { transition: transform 0.2s; }
+    .hover-lift:hover { transform: translateY(-3px); }
+
+    .custom-table tbody tr {
+        transition: all 0.2s ease;
+    }
+    
+    .custom-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .form-control:focus {
+        box-shadow: none;
+        border-color: #e2e8f0;
+    }
+
+    .badge {
+        font-weight: 600;
+        padding: 0.5em 1em;
+    }
+</style>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function() {
+            const apiBase = '/api/admin/reviews'; // Using general reviews endpoint or check if specific needed
+            // Fallback to BlogReviewApiController route if different
+            // Based on previous files, likely: '/api/admin/blog-reviews'
+            const endpoint = '/api/admin/blog-reviews';
+
+            function loadReviews() {
+                 $('#refreshReviews i').addClass('fa-spin');
+                 
+                $.get(endpoint, function(res) {
+                    $('#refreshReviews i').removeClass('fa-spin');
+                    const $body = $('#reviewTableBody');
+                    $body.empty();
+                    
+                    const reviews = res.data || [];
+                    
+                    // --- Update Stats ---
+                    $('#totalReviewsCount').text(reviews.length);
+                    
+                    if (reviews.length > 0) {
+                        const totalRating = reviews.reduce((acc, curr) => acc + curr.rating, 0);
+                        const avg = (totalRating / reviews.length).toFixed(1);
+                        $('#avgRatingDisplay').text(avg);
+                        
+                        // Latest date
+                         const latest = new Date(Math.max(...reviews.map(e => new Date(e.createdAt))));
+                         const now = new Date();
+                         const diffTime = Math.abs(now - latest);
+                         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                         
+                         let timeText = latest.toLocaleDateString();
+                         if(diffDays <= 1) timeText = "Today";
+                         else if(diffDays <= 7) timeText = "This Week";
+                         
+                         $('#latestReviewDate').text(timeText);
+
+                        $('#reviewEmptyState').addClass('d-none');
+                        $('.table-responsive').removeClass('d-none');
+                    } else {
+                        $('#reviewEmptyState').removeClass('d-none');
+                        $('.table-responsive').addClass('d-none');
+                        $('#avgRatingDisplay').text('0.0');
+                        $('#latestReviewDate').text('-');
+                        return;
+                    }
+                    
+                    reviews.forEach(rev => {
+                        const date = new Date(rev.createdAt);
+                        const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                        const timeStr = date.toLocaleTimeString('en-US', { hour: '2-digit', minute:'2-digit' });
+                        
+                        const stars = Array(5).fill(0).map((_, i) => 
+                            `<i class="fas fa-star ${i < rev.rating ? 'text-warning' : 'text-muted text-opacity-25'} small"></i>`
+                        ).join('');
+                        
+                        const initials = rev.userName ? rev.userName.charAt(0).toUpperCase() : '?';
+                        const blogTitle = rev.blogTitle || `Post #${rev.blogId}`; 
+
+                        const tr = `
+                            <tr class="align-middle">
+                                <td class="ps-5 py-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm fw-bold">
+                                            ${initials}
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark">${rev.userName}</div>
+                                            <div class="text-muted small">${rev.userEmail}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="/Blog/Details/${rev.blogId}" target="_blank" class="badge bg-light text-dark border fw-medium text-decoration-none">
+                                        <i class="fas fa-external-link-alt me-1 text-muted"></i> ${blogTitle}
+                                    </a>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="fw-bold me-2">${rev.rating}.0</span>
+                                        <div class="d-flex text-warning small">${stars}</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <div class="text-dark bg-light p-3 rounded-3 fst-italic position-relative">
+                                            <i class="fas fa-quote-left text-muted opacity-25 position-absolute top-0 start-0 ms-2 mt-2"></i>
+                                            <span class="position-relative" style="z-index:1;">${rev.comment}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    ${rev.isApproved 
+                                        ? '<span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">Approved</span>' 
+                                        : '<span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill">Pending</span>'}
+                                </td>
+                                <td class="text-end pe-5">
+                                    <div class="d-flex flex-column align-items-end">
+                                        <span class="fw-bold text-dark small">${dateStr}</span>
+                                        <span class="text-muted small" style="font-size: 0.75rem;">${timeStr}</span>
+                                        <div class="d-flex gap-2 mt-2">
+                                            <button class="btn btn-icon btn-sm ${rev.isApproved ? 'text-warning hover-bg-warning-subtle' : 'text-success hover-bg-success-subtle'} rounded-circle toggle-approval" data-id="${rev.id}" title="${rev.isApproved ? 'Reject Review' : 'Approve Review'}">
+                                                <i class="fas ${rev.isApproved ? 'fa-times-circle' : 'fa-check-circle'}"></i>
+                                            </button>
+                                            <button class="btn btn-icon btn-sm text-danger hover-bg-danger-subtle rounded-circle delete-review" data-id="${rev.id}" title="Delete Review">
+                                                <i class="far fa-trash-alt"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                        $body.append(tr);
+                    });
+                })
+                .fail(function() {
+                     $('#refreshReviews i').removeClass('fa-spin');
+                     Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Failed to load reviews. Please try refreshing.',
+                        confirmButtonColor: '#4f46e5'
+                    });
+                });
+            }
+
+            // Search Filter
+            $('#reviewSearch').on('keyup', function() {
+                var value = $(this).val().toLowerCase();
+                $("#reviewTableBody tr").filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                });
+            });
+
+            // Delete Action
+            $(document).on('click', '.delete-review', function() {
+                const id = $(this).data('id');
+                const row = $(this).closest('tr');
+
+                Swal.fire({
+                    title: 'Delete this review?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#ef4444',
+                    cancelButtonColor: '#cbd5e1',
+                    confirmButtonText: 'Yes, delete it',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `${endpoint}/${id}`,
+                            type: 'DELETE',
+                            success: function() {
+                                row.fadeOut(300, function() { $(this).remove(); });
+                                Swal.fire({
+                                    title: 'Deleted!',
+                                    text: 'Review has been removed.',
+                                    icon: 'success',
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                });
+                                // Re-fetch to update stats if needed, or simple decrement logic
+                                setTimeout(loadReviews, 500);
+                            },
+                            error: function() {
+                                Swal.fire('Error', 'Could not delete the review.', 'error');
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Toggle Approval Action
+            $(document).on('click', '.toggle-approval', function() {
+                const id = $(this).data('id');
+                const btn = $(this);
+                const isApprove = btn.find('i').hasClass('fa-check-circle');
+                const actionText = isApprove ? 'approve' : 'reject';
+                const confirmBtnColor = isApprove ? '#10b981' : '#f59e0b'; // Green or Amber
+
+                Swal.fire({
+                    title: `${isApprove ? 'Approve' : 'Reject'} this review?`,
+                    text: `This review will be marked as ${isApprove ? 'Approved' : 'Pending'}.`,
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: confirmBtnColor,
+                    cancelButtonColor: '#cbd5e1',
+                    confirmButtonText: `Yes, ${actionText} it`,
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `${endpoint}/${id}/toggle-approval`,
+                            type: 'PUT',
+                            success: function(response) {
+                                Swal.fire({
+                                    title: 'Updated!',
+                                    text: response.message,
+                                    icon: 'success',
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                });
+                                loadReviews(); // Reload to update UI state
+                            },
+                            error: function() {
+                                Swal.fire('Error', 'Could not update the review status.', 'error');
+                            }
+                        });
+                    }
+                });
+            });
+
+            $('#refreshReviews').click(loadReviews);
+            loadReviews();
+        });
+    </script>
+}

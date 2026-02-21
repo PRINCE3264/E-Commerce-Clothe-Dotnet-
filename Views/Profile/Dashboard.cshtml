@@ -1,0 +1,60 @@
+﻿
+
+
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<link rel="stylesheet" href="~/css/tr.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div class="profile-card">
+
+    <!-- PROFILE IMAGE -->
+    <div class="profile-img-container">
+        <div id="initialsPlaceholder" class="profile-img initials-placeholder" style="display: none;"></div>
+        <img id="profileImage" class="profile-img" src="" style="display: none;" />
+        <div class="img-label">Profile Picture</div>
+    </div>
+
+    <!-- FULL NAME -->
+    <div class="info-section">
+        <label class="info-label">Full Name</label>
+        <div class="info-value">
+            <i class="fas fa-user info-icon"></i>
+            <span id="dFullName"></span>
+        </div>
+    </div>
+
+    <!-- PHONE -->
+    <div class="info-section">
+        <label class="info-label">Phone Number</label>
+        <div class="info-value">
+            <i class="fas fa-phone-alt info-icon"></i>
+            <span id="dPhone"></span>
+        </div>
+    </div>
+
+    <!-- ADDRESS -->
+    <div class="info-section">
+        <label class="info-label">Address</label>
+        <div class="info-value address-value">
+            <i class="fas fa-map-marker-alt info-icon"></i>
+            <span id="dAddress"></span>
+        </div>
+    </div>
+
+    <!-- EDIT BUTTON -->
+    <div class="btn-container">
+        <a href="/Profile/Edit" class="btns">
+            <i class="fas fa-pen"></i> Edit Profile
+        </a>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/js/Profiledashboard.js"></script>
+}

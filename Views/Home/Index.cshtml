@@ -1,0 +1,794 @@
+﻿
+@{
+    ViewData["Title"] = "ClothShop - Fashion Destination";
+}
+
+<!-- Home Page Specific CSS -->
+<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/product-quick-view.css" asp-append-version="true" />
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-slider">
+        <div class="slider-container">
+            <div class="slider-track">
+                <!-- Slide 1: Men's Fashion -->
+                <!-- <div class="slide active" data-bg="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80">--->
+                   <!-- <div class="slide active" data-bg="https://media.istockphoto.com/id/2228695355/photo/menswear-clothing-store.jpg?s=612x612&w=0&k=20&c=_8cUgGO3O9qeHJ-IRCwuyvPBN8sXz0R6XHBchUgq48Q="> -->
+                   <div class="slide active" data-bg="https://www.centralembassy.com/wp-content/uploads/layerslider/men/siwilai-banner03-1024x478.jpg">
+                    <div class="slide-content"> 
+                        <h1 class="slide-title"><span class="txt-yellow">Men's</span> <span class="txt-cyan">Style</span></h1>
+                        <h2 class="slide-subtitle"><span class="txt-pink">Authentic</span> <span class="txt-yellow-light">Denim & More</span></h2>
+                        <p class="slide-text">Crafted for comfort and presence. Explore our new season arrivals.</p>
+                        <a href="/Product/Category/Men" class="btn-view-all" >Shop Men</a>
+                    </div>
+                </div>
+                <!-- Slide 2: Women's Collection -->
+                <div class="slide" data-bg="https://png.pngtree.com/thumb_back/fw800/background/20251024/pngtree-happy-woman-shopping-at-clothing-store-sale-image_19972513.webp">
+                    <div class="slide-content">
+                        <h1 class="slide-title"><span class="txt-pink">Women's</span> <span class="txt-cyan">Boutique</span></h1>
+                        <h2 class="slide-subtitle"><span class="txt-yellow">Elevated</span> <span class="txt-yellow-light">Elegance</span></h2>
+                        <p class="slide-text">Discover the perfect blend of style and sophistication in our latest collection.</p>
+                        <a href="/Product/Category/Women"  class="btn-view-all">Shop Women</a>
+                    </div>
+                </div>
+                <!-- Slide 3: Kids Collection -->
+                <div class="slide" data-bg="https://static.vecteezy.com/system/resources/thumbnails/013/400/398/small/education-concept-with-cartoon-students-vector.jpg">
+                    <div class="slide-content">
+                        <h1 class="slide-title"><span class="txt-yellow">Kids</span> <span class="txt-pink">Adventures</span></h1>
+                        <h2 class="slide-subtitle"><span class="txt-cyan">Playful</span> <span class="txt-yellow-light">& Durable</span></h2>
+                        <p class="slide-text">Vibrant colors and comfortable fabrics for your little explorers.</p>
+                        <a href="/Product/Category/Kids"  class="btn-view-all">Shop Kids</a>
+                    </div>
+                </div>
+                <!-- Slide 4: Footwear (White Shoes) -->
+                <div class="slide" data-bg="https://i0.wp.com/shoegazing.com/wp-content/uploads/2022/02/Womensshoes-Carmina10-scaled.jpeg?resize=1140%2C700&ssl=1">
+                    <div class="slide-content">
+                        <h1 class="slide-title"><span class="txt-cyan">Urban</span> <span class="txt-yellow">Footwear</span></h1>
+                        <h2 class="slide-subtitle"><span class="txt-pink">Classic</span> <span class="txt-yellow-light">White Essentials</span></h2>
+                        <p class="slide-text">Walk with confidence in our premium leather sneakers and athletic wear.</p>
+                        <a href="/products?category=shoes"   class="btn-view-all">Shop Shoes</a>
+                    </div>
+                </div>
+                <!-- Slide 5: Sustainable Collection -->
+                <div class="slide" data-bg="https://i0.wp.com/zenbird.media/wp-content/uploads/2022/01/sustainable-fashion-cover.jpg">
+                    <div class="slide-content">
+                        <h1 class="slide-title"><span class="txt-yellow-light">Eco-Friendly</span></h1>
+                        <h2 class="slide-subtitle"><span class="txt-pink">Sustainable</span> <span class="txt-cyan">Choice</span></h2>
+                        <p class="slide-text">Fashion that cares for the planet. Discover our organic and recycled fabrics.</p>
+                        <a href="/products?collection=sustainable"  class="btn-view-all">Go Green</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <button class="slider-btn prev-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next-btn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Slider Dots -->
+            <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Choose ClothShop</h2>
+            <p>We provide the best shopping experience for fashion enthusiasts</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>Free Shipping</h3>
+                <p>Free delivery on orders over $50</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h3>Easy Returns</h3>
+                <p>30-day return policy for all items</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure Payment</h3>
+                <p>100% secure and encrypted payments</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>24/7 Support</h3>
+                <p>Customer support available anytime</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Shop By Category</h2>
+            <p>Browse our wide range of clothing categories</p>
+        </div>
+
+        <div class="categories-grid">
+            <div class="category-card" data-category="men">
+                <div class="category-image" style="background-image: url('https://media.istockphoto.com/id/2228695355/photo/menswear-clothing-store.jpg?s=612x612&w=0&k=20&c=_8cUgGO3O9qeHJ-IRCwuyvPBN8sXz0R6XHBchUgq48Q=')">
+                    <div class="category-overlay">
+                        <a href="Product/Category/men" class="btn-category">Shop Men</a>
+                    </div>
+                </div>
+                <h3>Men's Fashion</h3>
+            </div>
+
+            <div class="category-card" data-category="women">
+                <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                    <div class="category-overlay">
+                        <a href="Product/Category/women" class="btn-category">Shop Women</a>
+                    </div>
+                </div>
+                <h3>Women's Fashion</h3>
+            </div>
+
+            <div class="category-card" data-category="kids">
+                <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?ixlib=rb-1.2.1&auto=format&fit=crop&w-600&q=80')">
+                    <div class="category-overlay">
+                        <a href="Product/Category/kids" class="btn-category">Shop Kids</a>
+                    </div>
+                </div>
+                <h3>Kids Collection</h3>
+            </div>
+
+            <div class="category-card" data-category="accessories">
+                <div class="category-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz061QJdaPlQRI_ToSmh3TuStSMB0CT__8hg&s')">
+                    <div class="category-overlay">
+                        <a href="/products?category=accessories" class="btn-category">Shop Accessories</a>
+                    </div>
+                </div>
+                <h3>Accessories</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<style>
+    .spotlight-card:hover .spotlight-bg {
+        transform: scale(1.1);
+    }
+    .fw-900 { font-weight: 900; }
+</style>
+
+<section class="products-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Products</h2>
+            <p>Discover our best-selling items</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Men's Perspective Product -->
+          
+
+            <!-- Women's Perspective Product -->
+            <div class="product-card" data-id="102">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                    <div class="product-actions">
+                        <button class="action-btn wishlist-btn" onclick="addToWishlist(102, event)" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                        <button class="action-btn quickview-btn js-premium-quickview" 
+                                data-id="102" 
+                                data-name="Floral Silk Gown" 
+                                data-price="120.00" 
+                                data-original="150.00" 
+                                data-image="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                                data-category="Women's Fashion"
+                                data-stock="5"
+                                data-sizes="XS,S,M,L"
+                                data-colors="Coral,Green,Blue"
+                                title="Quick View">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="product-badge sale">New</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-category-label">Women's Fashion</span>
+                    <h4 class="product-title">Floral Silk Gown</h4>
+                    <div class="product-price">
+                        <span class="current-price">$120.00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="rating-count">(15)</span>
+                    </div>
+
+                    <div class="product-variants" id="color-container-102">
+                        <div class="color-swatch active" style="background-color: #ff6b6b;" title="Coral" onclick="selectCardOption(this, 102, 'color', 'Coral')"></div>
+                        <div class="color-swatch" style="background-color: #6bcb77;" title="Green" onclick="selectCardOption(this, 102, 'color', 'Green')"></div>
+                        <div class="color-swatch" style="background-color: #4d96ff;" title="Blue" onclick="selectCardOption(this, 102, 'color', 'Blue')"></div>
+                    </div>
+
+                    <button class="btn-add-to-cart" onclick="addToCart(102)">Add to Cart</button>
+                </div>
+            </div> 
+
+
+           
+           
+
+            <!-- Accessories Perspective Product -->
+            <div class="product-card" data-id="104">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                    <div class="product-actions">
+                        <button class="action-btn wishlist-btn" onclick="addToWishlist(104, event)" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                        <button class="action-btn quickview-btn js-premium-quickview" 
+                                data-id="104" 
+                                data-name="Golden Mesh Watch" 
+                                data-price="85.00" 
+                                data-original="100.00" 
+                                data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                                data-category="Accessories"
+                                data-stock="8"
+                                data-sizes="OneSize"
+                                data-colors="Gold"
+                                title="Quick View">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="product-badge hot">Trending</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-category-label">Accessories</span>
+                    <h4 class="product-title">Golden Mesh Watch</h4>
+                    <div class="product-price">
+                        <span class="current-price">$85.00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="rating-count">(104)</span>
+                    </div>
+                    <button class="btn-add-to-cart" onclick="addToCart(104)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- New Product 5: Urban Denim Jacket -->
+        <div class="product-card" data-id="105">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                    <div class="product-actions">
+                        <button class="action-btn wishlist-btn" onclick="addToWishlist(105, event)" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                        <button class="action-btn quickview-btn js-premium-quickview" 
+                                data-id="105" 
+                                data-name="Urban Denim Jacket" 
+                                data-price="89.00" 
+                                data-original="110.00" 
+                                data-image="https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                                data-category="Men's Fashion"
+                                data-stock="15"
+                                data-sizes="M,L,XL,XXL"
+                                data-colors="Blue,Black"
+                                title="Quick View">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category-label">Men's Fashion</span>
+                    <h4 class="product-title">Urban Denim Jacket</h4>
+                    <div class="product-price">
+                        <span class="current-price">$89.00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        <span class="rating-count">(34)</span>
+                    </div>
+                    <div class="product-variants" id="color-container-105">
+                        <div class="color-swatch active" style="background-color: #3498db;" title="Blue" onclick="selectCardOption(this, 105, 'color', 'Blue')"></div>
+                        <div class="color-swatch" style="background-color: #2c3e50;" title="Black" onclick="selectCardOption(this, 105, 'color', 'Black')"></div>
+                    </div>
+                    <button class="btn-add-to-cart" onclick="addToCart(105)">Add to Cart</button>
+                </div>
+            </div>
+
+
+
+        <div class="text-center mt-5">
+            <a href="/product/Index" class="btn-view-all">View All Products</a>
+        </div>
+
+
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Our Customers Say</h2>
+            <p>Real reviews from real customers</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"The quality of clothes is amazing! Fast shipping and great customer service. Will definitely shop again!"</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <span>PV</span>
+                    </div>
+                    <div class="author-info">
+                        <h5>PRINCE VIDYARTHI</h5>
+                        <span>Fashion Blogger</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"Best online shopping experience! The clothes fit perfectly and the materials are premium quality. Highly recommended!"</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <span>MC</span>
+                    </div>
+                    <div class="author-info">
+                        <h5>Michael Chen</h5>
+                        <span>Regular Customer</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"Great variety of styles and sizes. The return policy made it risk-free to try new styles. Love this store!"</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <span>ED</span>
+                    </div>
+                    <div class="author-info">
+                        <h5>Emma Davis</h5>
+                        <span>Fashion Designer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<style>
+    .bg-primary-soft { background-color: rgba(99, 102, 241, 0.1); }
+    .text-slate-900 { color: #0f172a; }
+    .fw-black { font-weight: 900; }
+</style>
+
+<script>
+    $(document).ready(function() {
+        $.get('/api/blogs', function(response) {
+            const blogs = response.data.slice(0, 3);
+            const $grid = $('#homeBlogGrid');
+            if ($grid.length === 0) return;
+            $grid.empty();
+
+            if (blogs.length === 0) {
+                $('.home-blog-section').hide();
+                return;
+            }
+
+            blogs.forEach(blog => {
+                const date = new Date(blog.createdAt).toLocaleDateString('en-US', {
+                    day: 'numeric', month: 'short'
+                });
+                const card = `
+                    <div class="col-md-4">
+                        <div class="premium-blog-card h-100 shadow-sm border-0 rounded-4 overflow-hidden" style="transition: all 0.3s ease;">
+                            <div class="position-relative">
+                                <img src="${blog.imageUrl || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=600'}" 
+                                     class="w-100" style="height: 240px; object-fit: cover;">
+                                <span class="position-absolute bottom-0 start-0 m-3 badge bg-white text-dark rounded-pill px-3 py-2 shadow-sm">${blog.category}</span>
+                            </div>
+                            <div class="p-4">
+                                <div class="text-primary small fw-bold mb-2">${date} • By ${blog.author}</div>
+                                <h4 class="fw-bold mb-3 h5" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${blog.title}</h4>
+                                <p class="text-muted small mb-4" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${blog.description}</p>
+                                <a href="/Blog/Details/${blog.id}" class="btn btn-link text-dark p-0 fw-bold text-decoration-none">Read More <i class="fas fa-chevron-right ms-1" style="font-size: 0.8rem;"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $grid.append(card);
+            });
+        });
+
+</script>
+
+
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Home Page Specific JavaScript -->
+<script src="~/js/home.js" asp-append-version="true"></script>
+<script src="~/js/product-quick-view.js" asp-append-version="true"></script>
+
+<!-- Boutique Welcome Modal (Home Page) -->
+<div id='boutiqueWelcomeModal' class='boutique-modal-overlay d-none'>
+    <div class='boutique-modal-card'>
+        <div class='modal-card-media'>
+            <img src='https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop' class='modal-bg-img' alt='Boutique Fashion'>
+            <div class='media-overlay'></div>
+            <button class='close-boutique' onclick='closeBoutiqueModal()'>
+                <i class='fas fa-times'></i>
+            </button>
+        </div>
+        <div class='modal-card-content text-center'>
+            <span class='designer-label'>Studio Exclusive</span>
+            <h2 class='boutique-title'>Welcome to the Collection</h2>
+            <p class='boutique-msg'>Our latest tailored selections are now curated for your boutique bag. Enjoy complimentary delivery on your first acquisition of the season.</p>
+            <div class='modal-action-box'>
+
+                <a href="/Product/Index" class='pro-btn-checkout w-100 text-decoration-none' onclick='closeBoutiqueModal()'>
+                    Explore Selections
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<style>
+    /* Chat Widget Container */
+    .ai-chat-widget {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1050;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Toggle Button */
+    .ai-chat-btn {
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 24px;
+        font-weight: 600;
+        font-size: 1rem;
+        box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .ai-chat-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 30px -10px rgba(99, 102, 241, 0.5);
+    }
+
+    .ai-chat-btn i {
+        font-size: 1.2rem;
+    }
+
+    /* Chat Window */
+    .ai-chat-window {
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        width: 350px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        transform-origin: bottom right;
+    }
+
+    @@keyframes slideUpFade {
+        from { opacity: 0; transform: translateY(20px) scale(0.95); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Header */
+    .chat-header {
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Body */
+    .chat-body {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        background-color: #f8fafc;
+    }
+
+    /* Scrollbar */
+    .chat-body::-webkit-scrollbar {
+        width: 6px;
+    }
+    .chat-body::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .chat-body::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 20px;
+    }
+
+    /* Messages */
+    .chat-message {
+        max-width: 80%;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-message.bot {
+        align-self: flex-start;
+    }
+
+    .chat-message.user {
+        align-self: flex-end;
+    }
+
+    .message-content {
+        padding: 12px 16px;
+        border-radius: 18px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        position: relative;
+    }
+
+    .chat-message.bot .message-content {
+        background: white;
+        color: #1e293b;
+        border-bottom-left-radius: 4px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        border: 1px solid #e2e8f0;
+    }
+
+    .chat-message.user .message-content {
+        background: #6366f1;
+        color: white;
+        border-bottom-right-radius: 4px;
+        box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+    }
+
+    .message-time {
+        font-size: 0.7rem;
+        color: #94a3b8;
+        margin-top: 4px;
+        margin-left: 4px;
+    }
+    
+    .chat-message.user .message-time {
+        text-align: right;
+        margin-right: 4px;
+    }
+
+    /* Footer */
+    .chat-footer {
+        padding: 15px;
+        background: white;
+        border-top: 1px solid #f1f5f9;
+        position: relative;
+    }
+
+    .chat-footer .input-group {
+        background: #f1f5f9;
+        border-radius: 50px;
+        padding: 5px;
+        border: 1px solid #e2e8f0;
+        transition: border-color 0.2s;
+    }
+
+    .chat-footer .input-group:focus-within {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .chat-footer input {
+        background: transparent;
+        padding-left: 15px;
+        font-size: 0.9rem;
+    }
+    
+    .chat-footer input:focus {
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .chat-footer button {
+        border-radius: 50px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #6366f1;
+        border: none;
+        transition: transform 0.2s;
+    }
+
+    .chat-footer button:hover {
+        background: #4f46e5;
+        transform: scale(1.05);
+    }
+
+    /* Mobile Responsive */
+    @@media (max-width: 576px) {
+        .ai-chat-window {
+            width: calc(100vw - 40px);
+            right: 20px;
+            bottom: 90px;
+            height: 60vh;
+        }
+    }
+    
+    /* Typing Indicator */
+    .typing-indicator span {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background-color: #94a3b8;
+        border-radius: 50%;
+        animation: typing 1.4s infinite ease-in-out both;
+        margin-right: 3px;
+    }
+    
+    .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+    .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+    
+    @@keyframes typing {
+        0%, 80%, 100% { transform: scale(0); }
+        40% { transform: scale(1); }
+    }
+</style>
+
+<script>
+    $(document).ready(function() {
+        const chatBtn = $('#aiChatToggle');
+        const chatWindow = $('#aiChatWindow');
+        const closeBtn = $('#aiChatClose');
+        const sendBtn = $('#aiChatSend');
+        const input = $('#aiChatInput');
+        const body = $('#aiChatBody');
+
+        // Toggle Widget
+        chatBtn.click(function() {
+            chatWindow.toggleClass('d-none');
+            // Animate icon change optionally
+            if(!chatWindow.hasClass('d-none')) {
+               input.focus();
+            }
+        });
+
+        closeBtn.click(function() {
+            chatWindow.addClass('d-none');
+        });
+
+        // Send Message
+        function sendMessage() {
+            const msg = input.val().trim();
+            if(!msg) return;
+
+            // Add User Message
+            addMessage(msg, 'user');
+            input.val('');
+
+            // Show Thinking Indicator
+            const typingId = showTyping();
+
+            // Call API
+            $.ajax({
+                url: '/api/chat/message',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ message: msg }),
+                success: function(res) {
+                    removeTyping(typingId);
+                    addMessage(res.response, 'bot');
+                },
+                error: function() {
+                    removeTyping(typingId);
+                    addMessage("Sorry, I'm having trouble connecting to the fashion server right now.", 'bot');
+                }
+            });
+        }
+
+        sendBtn.click(sendMessage);
+        input.keypress(function(e) {
+            if(e.which == 13) sendMessage();
+        });
+
+        function addMessage(text, sender) {
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const html = `
+                <div class="chat-message ${sender}">
+                    <div class="message-content">${formatText(text)}</div>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+            body.append(html);
+            scrollToBottom();
+        }
+
+        function showTyping() {
+            const id = 'typing-' + Date.now();
+            const html = `
+                <div class="chat-message bot" id="${id}">
+                    <div class="message-content">
+                        <div class="typing-indicator">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            body.append(html);
+            scrollToBottom();
+            return id;
+        }
+
+        function removeTyping(id) {
+            $('#' + id).remove();
+        }
+
+        function scrollToBottom() {
+            body.animate({ scrollTop: body[0].scrollHeight }, 300);
+        }
+        
+        function formatText(text) {
+             // Simple formatter to handle newlines
+             return text.replace(/\n/g, '<br>');
+        }
+    });
+</script>
+
+

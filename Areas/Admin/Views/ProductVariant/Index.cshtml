@@ -1,0 +1,492 @@
+@{
+    ViewData["Title"] = "Variants Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="variants-management">
+    <!-- Header -->
+    <div class="page-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1><i class="fas fa-layer-group"></i> Manage Variants</h1>
+            <p class="text-muted">For product: <strong>@ViewBag.ProductName</strong></p>
+        </div>
+        <div>
+            <a href="/Admin/Product/Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Products
+            </a>
+            <button class="btn btn-primary" id="addVariantBtn">
+                <i class="fas fa-plus"></i> Add New Variant
+            </button>
+        </div>
+    </div>
+
+    <!-- Variants Table -->
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" id="variantsTable">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Image</th>
+                            <th>Color</th>
+                            <th>Size</th>
+                            <th>Stock</th>
+                            <th>Price Override</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="variantsTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2">Loading variants...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .gradient-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+        }
+        .gradient-btn:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+        }
+        .or-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .or-divider::before, .or-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .or-divider span {
+            padding: 0 10px;
+            color: #6c757d;
+            font-size: 0.875rem;
+        }
+        .text-light-gray {
+            color: #e0e0e0;
+        }
+    </style>
+}
+
+<!-- Add/Edit Variant Modal -->
+<div class="modal fade" id="variantModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header gradient-header">
+                <h5 class="modal-title fw-bold" id="variantModalTitle"><i class="fas fa-magic me-2"></i>Add Variant</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="variantForm">
+                    <input type="hidden" id="variantId">
+                    <input type="hidden" id="productId" value="@ViewBag.ProductId">
+
+                    <datalist id="colorOptions">
+                        <option value="Red">Red</option>
+                        <option value="Blue">Blue</option>
+                        <option value="Green">Green</option>
+                        <option value="Black">Black</option>
+                        <option value="White">White</option>
+                        <option value="Yellow">Yellow</option>
+                        <option value="Navy">Navy</option>
+                        <option value="Grey">Grey</option>
+                        <option value="Pink">Pink</option>
+                        <option value="Purple">Purple</option>
+                        <option value="Maroon">Maroon</option>
+                        <option value="Orange">Orange</option>
+                    </datalist>
+
+                    <datalist id="sizeOptions">
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                        <option value="XXXL">XXXL</option>
+                        <option value="Free Size">Free Size</option>
+                    </datalist>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="variantColor" class="form-label fw-bold">Color <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="variantColor" list="colorOptions" placeholder="e.g., Red" required>
+                                <input type="color" class="form-control form-control-color" id="variantColorPicker" value="#000000" title="Choose your color">
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="variantSize" class="form-label fw-bold">Size <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="variantSize" list="sizeOptions" placeholder="e.g., L" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="variantStock" class="form-label fw-bold">Stock Quantity <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="variantStock" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="variantPrice" class="form-label fw-bold">Price Override (Optional)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number" class="form-control" id="variantPrice" step="0.01">
+                        </div>
+                        <div class="form-text">Leave empty to use base product price.</div>
+                    </div>
+
+                    <div class="card bg-light border-0 mb-3">
+                        <div class="card-body p-3">
+                            <label class="form-label fw-bold mb-2">Variant Image</label>
+                            
+                            <!-- Tab Nav -->
+                            <ul class="nav nav-pills nav-sm mb-3" id="imageTabs" role="tablist">
+                                <li class="nav-item">
+                                    <button class="nav-link active py-1 px-3" id="file-tab" data-bs-toggle="pill" data-bs-target="#file-upload" type="button">Upload File</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-1 px-3" id="url-tab" data-bs-toggle="pill" data-bs-target="#url-input" type="button">Image URL</button>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <!-- File Upload -->
+                                <div class="tab-pane fade show active" id="file-upload">
+                                    <input type="file" class="form-control" id="variantImageFile" accept="image/*">
+                                    <div class="form-text small mt-1">Select an image from your device.</div>
+                                </div>
+                                
+                                <!-- URL Input -->
+                                <div class="tab-pane fade" id="url-input">
+                                    <div class="input-group mb-1">
+                                        <input type="text" class="form-control" id="variantImage" placeholder="https://example.com/image.jpg">
+                                        <button class="btn btn-outline-secondary" type="button" id="useProductImageBtn" title="Use Main Product Image">
+                                            <i class="fas fa-copy"></i> Use Product Img
+                                        </button>
+                                    </div>
+                                    <div class="form-text small mt-1">Paste a link or copy from main product.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="img-preview mb-3 text-center p-2 border rounded bg-white" id="variantImagePreview" style="min-height: 120px; display: flex; align-items: center; justify-content: center; border-style: dashed !important;">
+                        <div class="text-muted">
+                            <i class="fas fa-image fa-2x mb-2"></i><br>
+                            <span class="small">Image Preview</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top-0">
+                <button type="button" class="btn btn-muted" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn gradient-btn px-4" id="saveVariantBtn"><i class="fas fa-save me-2"></i>Save Variant</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const productId = @ViewBag.ProductId;
+        // Ensure productImage is properly escaped or default to placeholder if null
+        const productImage = '@(ViewBag.ProductImage ?? "/images/products/default.png")';
+        const apiUrl = '/api/admin/variants';
+
+        function authHeaders() {
+            const token = localStorage.getItem('token');
+            return {
+                'Authorization': `Bearer ${token}`
+            };
+        }
+
+        $(document).ready(function() {
+            loadVariants();
+
+            $("#addVariantBtn").click(function() {
+                openModal();
+            });
+
+            $("#saveVariantBtn").click(saveVariant);
+            
+            // Image Preview logic - File
+            $("#variantImageFile").on('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                         showPreview(e.target.result);
+                    }
+                    reader.readAsDataURL(file);
+                     // Clear URL input to avoid confusion
+                    $("#variantImage").val(''); 
+                } else {
+                    // If file input is cleared, reset preview only if URL input is also empty
+                    if (!$("#variantImage").val()) {
+                        resetPreview();
+                    }
+                }
+            });
+
+            // Image Preview logic - URL
+            $("#variantImage").on('input', function() {
+                const url = $(this).val();
+                if(url) {
+                    showPreview(url);
+                    // Clear file input
+                    $("#variantImageFile").val('');
+                } else if (!$("#variantImageFile").val()) {
+                     resetPreview();
+                }
+            });
+
+            // Use Product Image Logic
+            $("#useProductImageBtn").click(function() {
+                 if(productImage) {
+                     $('#url-tab').tab('show');
+                     $("#variantImage").val(productImage).trigger('input');
+                 }
+            });
+
+            // Sync Color Picker to Text Input
+            $("#variantColorPicker").on('input', function() {
+                // If user picks a color, we can put the Hex code in the box
+                // Or if we had a library to name it, we could do that.
+                // For now, let's just use the Hex, as it's definitive.
+                $("#variantColor").val($(this).val());
+            });
+            
+            // Sync Text Input to Color Picker (if valid hex)
+            $("#variantColor").on('input', function() {
+                const val = $(this).val();
+                if(/^#[0-9A-F]{6}$/i.test(val)) {
+                    $("#variantColorPicker").val(val);
+                }
+            });
+        });
+        
+        function showPreview(src) {
+            $("#variantImagePreview").html(`<img src="${src}" style="max-height: 150px; max-width: 100%; border-radius: 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">`);
+        }
+
+        function resetPreview() {
+            $("#variantImagePreview").html(`
+                <div class="text-muted">
+                    <i class="fas fa-image fa-2x mb-2"></i><br>
+                    <span class="small">Image Preview</span>
+                </div>
+            `);
+        }
+
+        async function loadVariants() {
+            try {
+                const res = await fetch(`${apiUrl}/product/${productId}`, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+                if (!res.ok) throw new Error("Failed to load variants");
+                const variants = await res.json();
+                renderTable(variants);
+            } catch (err) {
+                console.error(err);
+                //alert("Failed to load variants. Ensure you are logged in.");
+            }
+        }
+
+        function renderTable(variants) {
+            const tbody = $("#variantsTableBody");
+            tbody.empty();
+
+            if (variants.length === 0) {
+                tbody.html(`<tr><td colspan="6" class="text-center text-muted py-5"><div class="mb-3"><i class="fas fa-box-open fa-3x text-light-gray"></i></div><h5>No variants yet</h5><p class="small">Add colors and sizes for this product.</p></td></tr>`);
+                return;
+            }
+
+            variants.forEach(v => {
+                const row = `
+                    <tr>
+                        <td>
+                            <div class="position-relative d-inline-block">
+                                <img src="${v.imageUrl || productImage || '/images/products/default.png'}" 
+                                     style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid #eee;"
+                                     onerror="this.src='/images/products/default.png'">
+                            </div>
+                        </td>
+                        <td>
+                            <span class="d-flex align-items-center gap-2">
+                                <span style="width:18px; height:18px; border-radius:50%; background-color:${getColorHex(v.color)}; border:1px solid rgba(0,0,0,0.1); box-shadow: inset 0 0 2px rgba(0,0,0,0.1);"></span>
+                                <span class="fw-medium">${v.color}</span>
+                            </span>
+                        </td>
+                        <td><span class="badge bg-light text-dark border px-3 py-2 rounded-pill">${v.size}</span></td>
+                        <td>
+                            ${v.stockQuantity > 0 
+                                ? `<span class="text-success"><i class="fas fa-check-circle me-1"></i>${v.stockQuantity} in stock</span>` 
+                                : '<span class="text-danger fw-bold"><i class="fas fa-times-circle me-1"></i>Out of Stock</span>'}
+                        </td>
+                        <td>${v.priceOverride ? '<span class="fw-bold text-primary">₹' + v.priceOverride.toFixed(2) + '</span>' : '<span class="text-muted small">Default</span>'}</td>
+                        <td>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-light text-primary" onclick='editVariant(${JSON.stringify(v)})' title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-light text-danger" onclick="deleteVariant(${v.id})" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tbody.append(row);
+            });
+        }
+        
+        function getColorHex(colorName) {
+            // Simple helper to guess color for preview dot, otherwise defaults to white/transparent
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.fillStyle = colorName;
+            return ctx.fillStyle;
+        }
+
+        function openModal(variant = null) {
+            $("#variantForm")[0].reset();
+            resetPreview();
+            
+            // Default to file tab
+            $('#file-tab').tab('show');
+            
+            if (variant) {
+                $("#variantModalTitle").html('<i class="fas fa-edit me-2"></i>Edit Variant');
+                $("#variantId").val(variant.id);
+                $("#variantColor").val(variant.color);
+                $("#variantSize").val(variant.size);
+                $("#variantStock").val(variant.stockQuantity);
+                $("#variantPrice").val(variant.priceOverride || "");
+                $("#variantImage").val(variant.imageUrl || "");
+                
+                 if(variant.imageUrl) {
+                    showPreview(variant.imageUrl);
+                    // If existing is not a blob/default, assume it's URL or server file, 
+                    // we can't pre-fill file input, so populate URL input and show that tab?
+                    // Actually, let's just show preview.
+                    if(!variant.imageUrl.startsWith('/images/variants/')) {
+                       $('#url-tab').tab('show');
+                    }
+                }
+            } else {
+                $("#variantModalTitle").html('<i class="fas fa-magic me-2"></i>Add Variant');
+                $("#variantId").val("");
+            }
+            
+            $('#variantModal').modal('show');
+        }
+
+        window.editVariant = function(variant) {
+            openModal(variant);
+        };
+
+        async function saveVariant() {
+            const id = $("#variantId").val();
+            const formData = new FormData();
+            
+            if(id) formData.append('Id', id);
+            formData.append('ProductId', productId);
+            formData.append('Color', $("#variantColor").val());
+            formData.append('Size', $("#variantSize").val());
+            formData.append('StockQuantity', $("#variantStock").val());
+            
+            const price = $("#variantPrice").val();
+            if(price) formData.append('PriceOverride', price);
+            
+            // Image Logic
+            const fileInput = document.getElementById('variantImageFile');
+            const urlInput = $("#variantImage").val();
+
+            if(fileInput.files.length > 0) {
+                 formData.append('Image', fileInput.files[0]);
+                 // Clear URL input if file is provided
+                 formData.append('ImageUrl', ''); 
+            } else if(urlInput) {
+                 formData.append('ImageUrl', urlInput);
+            } else {
+                // If neither file nor URL is provided, ensure ImageUrl is explicitly empty
+                formData.append('ImageUrl', '');
+            }
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `${apiUrl}/${id}` : apiUrl;
+
+            // Show loading state
+             const btn = $("#saveVariantBtn");
+             const originalHtml = btn.html();
+             btn.html('<i class="fas fa-spinner fa-spin me-2"></i>Saving...').prop("disabled", true);
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: authHeaders(), // No Content-Type for FormData
+                    body: formData
+                });
+
+                if (!res.ok) {
+                    let errorMessage = "Failed to save";
+                    try {
+                        const errorData = await res.json();
+                        errorMessage = errorData.error || errorData.message || JSON.stringify(errorData);
+                    } catch (e) {
+                        errorMessage = await res.text() || errorMessage;
+                    }
+                    throw new Error(errorMessage);
+                }
+
+                // Close modal
+                $('#variantModal').modal('hide');
+                
+                loadVariants();
+            } catch (err) {
+                console.error(err);
+                alert("Error: " + err.message);
+            } finally {
+                btn.html(originalHtml).prop("disabled", false);
+            }
+        }
+
+        window.deleteVariant = async function(id) {
+            if (!confirm("Are you sure?")) return;
+            
+            try {
+                const res = await fetch(`${apiUrl}/${id}`, { 
+                    method: 'DELETE',
+                    headers: authHeaders()
+                });
+                if (!res.ok) throw new Error("Failed to delete");
+                loadVariants();
+            } catch (err) {
+                console.error(err);
+                alert("Failed to delete variant");
+            }
+        };
+    </script>
+}

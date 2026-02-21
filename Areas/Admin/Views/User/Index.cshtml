@@ -1,0 +1,320 @@
+@model IEnumerable<Pandit.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Master User Management - Admin";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Admin/ausers.css" asp-append-version="true" />
+}
+
+<div class="users-management">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-left">
+            <h1><i class="fas fa-users-cog"></i> Users Management</h1>
+            <p>Manage system users, roles, and access permissions</p>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-primary btn-lg shadow-sm" id="addUserBtn">
+                <i class="fas fa-user-plus me-2"></i> Add New User
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Summary Cards -->
+    <div class="stats-summary">
+        <div class="stat-card">
+            <div class="stat-icon total">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="totalUsers">0</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon admin">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="adminUsers">0</h3>
+                <p>Administrators</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon locked">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="lockedUsers">0</h3>
+                <p>Locked Users</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon active">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="activeUsers">0</h3>
+                <p>Active Users</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters & Search Section -->
+    <div class="filters-section">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-4">
+                <div class="search-box mb-0">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name, email or phone...">
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="d-flex gap-2 justify-content-lg-end flex-wrap">
+                    <select id="roleFilter" class="form-select w-auto shadow-sm">
+                        <option value="">All Roles</option>
+                        <option value="Admin">Administrator</option>
+                        <option value="User">User</option>
+                    </select>
+                    <select id="statusFilter" class="form-select w-auto shadow-sm">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="locked">Locked</option>
+                    </select>
+                    <button class="btn btn-light border shadow-sm" id="clearFilters">
+                        <i class="fas fa-undo me-2 text-muted"></i>Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table Container -->
+    <div class="users-table-container">
+        <div class="table-responsive">
+            <table class="table table-hover" id="usersTable">
+                <thead>
+                    <tr>
+                        <th style="min-width: 250px;">User Profile</th>
+                        <th>User Handle</th>
+                        <th>Assigned Roles</th>
+                        <th>Account Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr id="loadingRow">
+                        <td colspan="5" class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2 text-muted fw-bold">Loading users...</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container border-top">
+            <div class="pagination-info text-muted fw-bold small" id="paginationInfo">
+                Showing 0 of 0 users
+            </div>
+            <nav aria-label="Page navigation">
+                <ul class="pagination mb-0" id="pagination">
+                    <!-- Javascript generated pagination -->
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Unified User Modal (Add/Edit) -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-gradient-primary text-white border-0 py-4 px-4">
+                <h5 class="modal-title fw-bold" id="modalTitle"><i class="fas fa-user-plus me-2"></i>Add New User</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 bg-light">
+                <form id="userForm" class="needs-validation" novalidate>
+                    <input type="hidden" id="userId">
+
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h6 class="text-uppercase text-muted fw-bold small mb-3">Basic Information</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" required placeholder="John Doe">
+                                    <div class="invalid-feedback">Please enter full name</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" required placeholder="john@example.com">
+                                    <div class="invalid-feedback">Please enter a valid email</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phoneNumber" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phoneNumber" placeholder="+91 9876543210">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="role" class="form-label">Primary Role</label>
+                                    <select class="form-select" id="role" required>
+                                        <option value="">Select Role</option>
+                                        <!-- Javascript filled -->
+                                    </select>
+                                    <div class="invalid-feedback">Please select a role</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm mb-4" id="passwordFields">
+                        <div class="card-body p-4">
+                            <h6 class="text-uppercase text-muted fw-bold small mb-3">Security Credentials</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="password" required>
+                                    <div class="invalid-feedback">Minimum 6 characters required</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                    <div class="invalid-feedback">Passwords do not match</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h6 class="text-uppercase text-muted fw-bold small mb-3">Address & Settings</h6>
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label for="addressLine" class="form-label">Street Address</label>
+                                    <input type="text" class="form-control" id="addressLine" placeholder="123 Main St">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="city" class="form-label">City</label>
+                                    <input type="text" class="form-control" id="city">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="state" class="form-label">State</label>
+                                    <input type="text" class="form-control" id="state">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="postalCode" class="form-label">Postal Code</label>
+                                    <input type="text" class="form-control" id="postalCode">
+                                </div>
+                                <div class="col-md-12 mt-4">
+                                    <div class="d-flex gap-4">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="emailConfirmed" checked>
+                                            <label class="form-check-label fw-bold" for="emailConfirmed">Email Verified</label>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="lockoutEnabled">
+                                            <label class="form-check-label fw-bold text-danger" for="lockoutEnabled">Lock Functionality Enabled</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-3" id="lockoutDateField" style="display: none;">
+                                    <label for="lockoutEnd" class="form-label text-danger fw-bold">Lockout Until</label>
+                                    <input type="datetime-local" class="form-control border-danger" id="lockoutEnd">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 py-3 px-4 bg-light rounded-bottom-4">
+                <button type="button" class="btn btn-light border fw-bold px-4 rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary fw-bold px-5 rounded-pill shadow-sm" id="saveUserBtn">
+                    <i class="fas fa-save me-2"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Manage Roles Modal -->
+<div class="modal fade" id="rolesModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Manage Roles for <span id="userNameDisplay" class="text-primary"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="rolesList" class="d-flex flex-column gap-2">
+                    <!-- Javascript Generated Checkboxes -->
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4" id="saveRolesBtn">Update Roles</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reset Password Modal -->
+<div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-danger text-white border-0 py-3 rounded-top-4">
+                <h5 class="modal-title fw-bold"><i class="fas fa-key me-2"></i>Reset Password</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 bg-white">
+                <p class="text-muted small mb-3">Resetting password for <strong id="resetUserName" class="text-dark">User</strong>. This action is irreversible.</p>
+                <form id="resetPasswordForm">
+                    <input type="hidden" id="resetUserId">
+                    <div class="mb-3">
+                        <label for="newPassword" class="form-label fw-bold">New Password</label>
+                        <input type="password" class="form-control" id="newPassword" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmNewPassword" class="form-label fw-bold">Confirm New Password</label>
+                        <input type="password" class="form-control" id="confirmNewPassword" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 bg-light rounded-bottom-4">
+                <button type="button" class="btn btn-light fw-bold rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger fw-bold rounded-pill px-4 shadow-sm" id="savePasswordBtn">
+                    Reset Now
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal (Optional, JS often uses window.confirm but modal is better) -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+     <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-body p-5 text-center">
+                <div class="text-danger mb-3">
+                    <i class="fas fa-exclamation-circle fa-4x opacity-50"></i>
+                </div>
+                <h4 class="fw-bold text-navy mb-2">Are you sure?</h4>
+                <p class="text-muted mb-4">Do you really want to delete this user? This process cannot be undone.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="button" class="btn btn-light rounded-pill px-4 fw-bold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger rounded-pill px-4 fw-bold shadow-sm" id="confirmDeleteBtn">Delete User</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/Admin/Ausers.js?v=2.0" asp-append-version="true"></script>
+}

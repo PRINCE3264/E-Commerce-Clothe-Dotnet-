@@ -1,0 +1,257 @@
+﻿@model Pandit.Models.ViewModels.ProductUserVM
+@using System.Text.Json
+@using System.Text.Json.Serialization
+
+@{
+    ViewData["Title"] = Model?.Name ?? "Product Details";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" />
+    <link rel="stylesheet" href="~/css/product-details.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cart-popup.css" asp-append-version="true" />
+}
+
+@if (Model == null)
+{
+    <div class="pro-container mt-5 text-center">
+        <div class="modern-alert p-5 rounded-4 shadow-lg border border-danger border-opacity-10">
+            <i class="fas fa-exclamation-circle text-danger fs-1 mb-3"></i>
+            <h2 class="fw-bold">Product Unavailable</h2>
+            <p class="text-secondary">The product you are looking for might have been moved or deleted.</p>
+            <a asp-action="Index" class="btn pro-btn-outline mt-3">Back to Shop</a>
+        </div>
+    </div>
+    return;
+}
+
+<input type="hidden" id="productId" value="@Model.Id" />
+
+<div class="pro-shop-wrapper">
+    <div class="container-xl">
+        
+        <!-- Premium Header / Breadcrumbs -->
+        <nav class="pro-nav fade-in">
+            <div class="breadcrumb-pro">
+                <a asp-controller="Home" asp-action="Index">Studio</a>
+                <span class="sep">/</span>
+                <a asp-controller="Product" asp-action="Index">@Model.CategoryName</a>
+                <span class="sep">/</span>
+                <span class="active">@Model.Name</span>
+            </div>
+        </nav>
+
+        <div class="row g-5">
+            
+            <!-- ================= LEFT: PRO GALLERY (VERTICAL) ================= -->
+            <div class="col-lg-7 slide-in-left">
+                <div class="pro-gallery-grid">
+                    <!-- Vertical Thumbnails -->
+                    <div class="pro-thumbnails-col" id="galleryContainer">
+                        <!-- JS injects thumbnails here -->
+                    </div>
+                    
+                    <!-- Main Image Stage -->
+                    <div class="pro-main-stage">
+                        <div class="image-zoom-box">
+                            <img src="@Model.ImageUrl"
+                                 id="mainProductImage"
+                                 alt="@Model.Name"
+                                 class="stage-img"
+                                 onerror="this.src='/images/no-image.png'" />
+                        </div>
+                        
+                        @if (Model.DiscountedPrice.HasValue && Model.DiscountedPrice < Model.Price)
+                        {
+                            <div class="pro-badge-top">Special Edition</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= RIGHT: PRO DETAILS (STICKY) ================= -->
+            <div class="col-lg-5 slide-in-right">
+                <div class="pro-details-sticky">
+                    
+                    <div class="pro-header mb-4">
+                        <div class="pro-meta-top mb-1">
+                            <span class="pro-cat-label">@Model.CategoryName collection</span>
+                            <span class="pro-rating-mini"><i class="fas fa-star text-warning"></i> 4.9</span>
+                        </div>
+                        <h1 class="pro-title">@Model.Name</h1>
+                        
+                        <div class="pro-price-block mt-3 d-flex justify-content-between align-items-center">
+                            <div>
+                                @if (Model.DiscountedPrice.HasValue && Model.DiscountedPrice > 0)
+                                {
+                                    <span class="price-current" id="displayPrice">₹@Model.DiscountedPrice</span>
+                                    <span class="price-old">₹@Model.Price</span>
+                                    <span class="price-save">Save ₹@(Model.Price - Model.DiscountedPrice.Value)</span>
+                                }
+                                else
+                                {
+                                    <span class="price-current" id="displayPrice">₹@Model.Price</span>
+                                }
+                            </div>
+
+                            @* 📦 STOCK STATUS (Right Side) *@
+                            <div class="stock-indicator-right">
+                                @if (Model.StockQuantity > 0)
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2" style="font-size: 0.75rem;">
+                                        <i class="fas fa-check-circle me-1"></i> @Model.StockQuantity In Stock
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-2" style="font-size: 0.75rem;">
+                                        <i class="fas fa-clock me-1"></i> Coming Soon
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pro-section mb-4">
+                        <p class="pro-desc">@Model.Description</p>
+                    </div>
+
+                    <!-- Options Module -->
+                    <div class="pro-selection-card p-4 rounded-4 mb-4">
+                        @if (Model.Variants != null && Model.Variants.Any())
+                        {
+                            var uniqueColors = Model.Variants.Select(v => v.Color).Distinct().ToList();
+                            var uniqueSizes = Model.Variants.Select(v => v.Size).Distinct().ToList();
+
+                            @if (uniqueColors.Any())
+                            {
+                                <div class="option-group mb-4">
+                                    <label class="option-label text-uppercase fw-bold">Select Color</label>
+                                    <div class="pro-color-grid" id="colorSwatchesContainer">
+                                        @foreach (var color in uniqueColors)
+                                        {
+                                            <div class="pro-color-item @(color == uniqueColors.First() ? "active" : "")" 
+                                                 data-color="@color">@color</div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+
+                            @if (uniqueSizes.Any())
+                            {
+                                <div class="option-group">
+                                    <label class="option-label text-uppercase fw-bold">Select Size</label>
+                                    <div class="pro-size-grid" id="sizeBadgesContainer">
+                                        @foreach (var size in uniqueSizes)
+                                        {
+                                            <div class="pro-size-item @(size == uniqueSizes.First() ? "active" : "")" 
+                                                 data-size="@size">@size</div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        }
+
+                        <div class="pro-actions mt-4 pt-3 d-flex gap-3">
+                            @if (Model.StockQuantity > 0)
+                            {
+                                <button class="btn pro-btn-primary flex-grow-1" onclick="addToCartHandler()">
+                                    <span>ADD TO CART</span>
+                                    <i class="fas fa-shopping-bag ms-2"></i>
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-secondary flex-grow-1" disabled style="cursor: not-allowed; filter: grayscale(1);">
+                                    <span>OUT OF STOCK</span>
+                                    <i class="fas fa-times-circle ms-2"></i>
+                                </button>
+                            }
+                            <button class="pro-btn-outline-heart" onclick="addToWishlist(@Model.Id, event)" title="Save to Wishlist">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        
+                    </div>
+
+                    <!-- Trust Cards -->
+                    <div class="pro-trust-footer">
+                        <div class="trust-item">
+                            <i class="fas fa-truck-moving"></i>
+                            <span>Express Global Delivery</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>Eco-Friendly Packaging</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= REVIEWS SECTION (MODERN TABBED) ================= -->
+        <div class="pro-additional-content mt-5 pt-5 fade-in">
+            <ul class="nav pro-tabs mb-5" id="productTabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#reviewsTab">Experience & Reviews</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#detailsTab">Specifications</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="productTabsContent">
+                <div class="tab-pane fade show active" id="reviewsTab">
+                    <div class="row g-4">
+                        <div class="col-lg-8" id="reviewsContainer">
+                            <!-- JS loads reviews -->
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="pro-review-form-card p-4 rounded-4 shadow-sm">
+                                <h4 class="fw-bold mb-4">Share Your Experience</h4>
+                                <div class="mb-3">
+                                    <select id="reviewRating" class="form-select pro-input">
+                                        <option value="5">Excellent — 5 Stars</option>
+                                        <option value="4">Good — 4 Stars</option>
+                                        <option value="3">Average — 3 Stars</option>
+                                        <option value="2">Fair — 2 Stars</option>
+                                        <option value="1">Poor — 1 Star</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4">
+                                    <textarea id="reviewComment" class="form-control pro-input" rows="4" placeholder="Your thoughtful review..."></textarea>
+                                </div>
+                                <button class="btn pro-btn-black w-100 py-3" onclick="submitReview(@Model.Id)">
+                                    Post Review
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="detailsTab">
+                    <div class="pro-spec-grid p-4 rounded-4 bg-light">
+                        <div class="spec-row"><span class="spec-name">Brand Origin</span><span class="spec-val">India / @Model.Brand</span></div>
+                        <div class="spec-row"><span class="spec-name">Collection Type</span><span class="spec-val">Premium @Model.CategoryName</span></div>
+                        <div class="spec-row"><span class="spec-name">Material</span><span class="spec-val">Fine Grade Craftsmanship</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.productVariants = @Html.Raw(JsonSerializer.Serialize(Model.Variants, new JsonSerializerOptions { 
+            ReferenceHandler = ReferenceHandler.IgnoreCycles,
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        }));
+        window.baseProductPrice = @Model.Price.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        window.baseProductDiscountedPrice = @((Model.DiscountedPrice ?? Model.Price).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture));
+        window.baseProductImageUrl = "@Model.ImageUrl";
+    </script>
+    <script src="~/js/cart-popup.js" asp-append-version="true"></script>
+    <script src="~/js/Product-Detail.js" asp-append-version="true"></script>
+    <script src="~/js/add-to-cart.js"></script>
+    <script src="~/js/product-review.js" asp-append-version="true"></script>
+}

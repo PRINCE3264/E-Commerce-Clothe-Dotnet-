@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Orders Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Admin/aorders.css" />
+}
+
+<div class="orders-container">
+    <!-- Header Area -->
+    <div class="page-header">
+        <div class="header-top">
+            <div class="title-area">
+                <h1><i class="bi bi-cart-check"></i> Orders Management</h1>
+                <p>Track your sales, pending orders and customer data</p>
+            </div>
+            <div class="action-area">
+                <button class="btn-refresh" onclick="loadOrders()">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh Sync
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Stats Grid -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-pending"><i class="bi bi-clock"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="pendingCount">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-processing"><i class="bi bi-gear"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="processingCount">0</span>
+                    <span class="stat-label">Processing</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-shipped"><i class="bi bi-truck"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="shippedCount">0</span>
+                    <span class="stat-label">Shipped</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-completed"><i class="bi bi-check2-circle"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="completedCount">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+             <div class="stat-card">
+                <div class="stat-icon stat-icon-cancelled"><i class="bi bi-x-circle"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="cancelledCount">0</span>
+                    <span class="stat-label">Cancelled</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Filter Dashboard -->
+    <div class="filters-section">
+        <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" id="searchOrders" placeholder="Search by #OrderID, Customer Name, Email or Phone..." />
+        </div>
+        <select id="statusFilter" class="filter-select">
+            <option value="">🎯 All Statuses</option>
+            <option value="Pending">🕒 Pending</option>
+            <option value="Processing">⚙️ Processing</option>
+            <option value="Shipped">🚚 Shipped</option>
+            <option value="Delivered">✅ Delivered</option>
+            <option value="Cancelled">❌ Cancelled</option>
+        </select>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="table-container">
+        <div class="table-responsive-custom">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Order</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <!-- Orders will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <i class="bi bi-inbox"></i>
+            <p>No orders found</p>
+        </div>
+    </div>
+</div>
+
+<!-- Status Update Modal -->
+<div class="modal fade" id="statusModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-arrow-repeat"></i> Change Order Status
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="status-selection-list" id="statusOptionsList">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Order Details Modal -->
+<div class="modal fade" id="orderDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-receipt"></i> Order Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="orderDetailsContent">
+                    <!-- Order details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Admin/aorders.js"></script>
+}

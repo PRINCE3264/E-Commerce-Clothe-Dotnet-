@@ -1,0 +1,193 @@
+﻿@model IEnumerable<Pandit.Models.ViewModels.ProductUserVM>
+
+@{
+    ViewData["Title"] = "Products";
+
+    // 🔒 Null-safety
+    var products = Model ?? Enumerable.Empty<Pandit.Models.ViewModels.ProductUserVM>();
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/product.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cart-popup.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/product-quick-view.css" asp-append-version="true" />
+}
+
+
+@* <div class="product-header">
+    <h2 class="product-title">All Products</h2>
+    <h3 class="product-subtitle">
+        Discover our latest fashion collections
+    </h3>
+    </div>
+
+ *@
+
+<div class="product-header">
+    <h2 class="product-title">All Products</h2>
+    <h3 class="product-subtitle">
+        Discover our latest fashion collections
+    </h3>
+
+    <!-- Extra content -->
+    <p class="product-description">
+        Explore a wide range of premium clothing, accessories, and seasonal trends
+        carefully curated to match your style and comfort.
+    </p>
+
+  
+</div>
+
+
+
+<div class="row" id="productList">
+
+    @if (products.Any())
+    {
+        foreach (var p in products)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm position-relative product-card-hover border-0 rounded-4 overflow-hidden">
+
+                    <!-- 🔥 DISCOUNT BADGE -->
+                    @if (p.IsOnSale && p.DiscountedPrice.HasValue && p.Price > 0)
+                    {
+                        var discountPercent = Math.Round(((p.Price - p.DiscountedPrice.Value) / p.Price) * 100);
+                        <span class="badge bg-danger position-absolute top-0 start-0 m-3 z-3" style="border-radius: 8px; font-weight: 700; font-size: 0.7rem; padding: 6px 10px;">
+                            @discountPercent% OFF
+                        </span>
+                    }
+
+                    <!-- 🖼 PRODUCT IMAGE -->
+                    <div class="product-image-wrapper" style="height: 280px; overflow: hidden; position: relative;">
+                        <img src="@p.ImageUrl"
+                             class="card-img-top h-100 w-100 @(p.StockQuantity <= 0 ? "out-of-stock-img" : "")"
+                             style="object-fit: cover; transition: all 0.5s ease;"
+                             alt="@p.Name"
+                             onerror="this.src='/images/no-image.png'" />
+
+                        @if (p.StockQuantity <= 0)
+                        {
+                            <div class="out-of-stock-overlay" style="position: absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; color:white; font-weight:700;">
+                                <span>Sold Out</span>
+                            </div>
+                        }
+                             
+                        <!-- Quick Action Buttons (Premium Float) -->
+                        <div class="product-quick-actions" style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; transition: all 0.4s ease;">
+                            <button class="quick-action-btn" onclick="addToWishlist(@p.Id, event)" 
+                                    style="width: 42px; height: 42px; border-radius: 50%; border: none; background: #ffffff; box-shadow: 0 8px 20px rgba(0,0,0,0.1); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s;" 
+                                    title="Add to Wishlist">
+                                <i class="far fa-heart" style="color: #ff4757; font-size: 1.1rem;"></i>
+                            </button>
+                            <button class="quick-action-btn js-premium-quickview" 
+                                    data-id="@p.Id"
+                                    data-name="@p.Name"
+                                    data-image="@p.ImageUrl"
+                                    data-price="@(p.DiscountedPrice ?? p.Price)"
+                                    data-original="@p.Price"
+                                    data-category="@p.CategoryName"
+                                    data-stock="@p.StockQuantity"
+                                    data-colors="@(p.Colors != null ? string.Join(",", p.Colors) : "")"
+                                    data-sizes="@(p.Sizes != null ? string.Join(",", p.Sizes) : "")"
+                                    style="width: 42px; height: 42px; border-radius: 50%; border: none; background: #ffffff; box-shadow: 0 8px 20px rgba(0,0,0,0.1); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s;"
+                                    title="Quick View">
+                                <i class="fas fa-shopping-basket" style="color: #2d3436; font-size: 1.1rem;"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div style="font-size: 0.7rem; color: #ff4757; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.8;">@p.CategoryName collection</div>
+                            <div class="@(p.StockQuantity > 0 ? "" : "text-danger")" style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: @(p.StockQuantity > 0 ? "#20bf6b" : "#ff4757");">
+                                @if (p.StockQuantity > 0)
+                                {
+                                    <span><i class="fas fa-circle" style="font-size: 6px; margin-right: 4px; vertical-align: middle;"></i> IN STOCK</span>
+                                }
+                                else
+                                {
+                                    <span>OUT OF STOCK</span>
+                                }
+                            </div>
+                        </div>
+                        <h6 class="fw-bold mb-2 text-dark" style="font-size: 1.05rem; line-height: 1.4; color: #1a1a1a;">@p.Name</h6>
+
+                        <!-- Star Rating -->
+                        <div class="mb-2 d-flex align-items-center">
+                            <i class="fas fa-star" style="color: #f1c40f; font-size: 0.75rem;"></i>
+                            <i class="fas fa-star" style="color: #f1c40f; font-size: 0.75rem;"></i>
+                            <i class="fas fa-star" style="color: #f1c40f; font-size: 0.75rem;"></i>
+                            <i class="fas fa-star" style="color: #f1c40f; font-size: 0.75rem;"></i>
+                            <i class="fas fa-star-half-alt" style="color: #f1c40f; font-size: 0.75rem;"></i>
+                            <span class="ms-1" style="font-size: 0.7rem; color: #999; font-weight: 600;">(4.5)</span>
+                        </div>
+                        
+                        <!-- 💰 PRICE & STOCK -->
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-end mb-3">
+                                <div>
+                                    @if (p.IsOnSale && p.DiscountedPrice.HasValue)
+                                    {
+                                        <span class="fw-bold text-danger fs-5">₹@p.DiscountedPrice</span>
+                                        <span class="text-decoration-line-through text-muted small ms-1">₹@p.Price</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="fw-bold fs-5">₹@p.Price</span>
+                                    }
+                                </div>
+                                @* Stock indicator moved to top *@
+                            </div>
+                            
+                            <div class="mb-3 w-100" style="display: flex; flex-direction: column; gap: 6px; min-height: 50px;">
+                                @if(p.Sizes != null && p.Sizes.Any())
+                                {
+                                    <div class="d-flex align-items-center flex-wrap">
+                                        <span style="font-weight:800; color:#1a1a1a; text-transform:uppercase; font-size:0.7rem; margin-right:8px;">SIZE:</span>
+                                        <div class="d-flex flex-wrap">
+                                            @foreach(var s in p.Sizes) { <span style="background:#ffffff; border:1px solid #e1e1e1; padding:3px 8px; border-radius:4px; font-size:0.7rem; color:#444; margin-right:4px; margin-bottom:4px; display:inline-block; min-width:28px; text-align:center;">@s</span> }
+                                        </div>
+                                    </div>
+                                }
+                                @if(p.Colors != null && p.Colors.Any())
+                                {
+                                    <div class="d-flex align-items-center flex-wrap">
+                                        <span style="font-weight:800; color:#1a1a1a; text-transform:uppercase; font-size:0.7rem; margin-right:8px;">COLOR:</span>
+                                        <div class="d-flex flex-wrap">
+                                            @foreach(var c in p.Colors) { <span style="background:#ffffff; border:1px solid #e1e1e1; padding:3px 8px; border-radius:4px; font-size:0.7rem; color:#444; margin-right:4px; margin-bottom:4px; display:inline-block;">@c</span> }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            
+                            <div class="mt-3">
+                                <a asp-controller="Product" asp-action="Details" asp-route-id="@p.Id" 
+                                   class="d-block text-decoration-none" 
+                                   style="background: linear-gradient(90deg, #ff6b6b, #4ecdc4); color: #ffffff; padding: 12px 0; border-radius: 12px; font-weight: 700; font-size: 0.9rem; text-align: center; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); transition: transform 0.2s;"
+                                   onmouseover="this.style.transform='translateY(-2px)'" 
+                                   onmouseout="this.style.transform='translateY(0)'">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                No products available at the moment.
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/product.js" asp-append-version="true"></script>
+    <script src="~/js/product-quick-view.js" asp-append-version="true"></script>
+}
+
+

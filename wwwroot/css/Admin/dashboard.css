@@ -1,0 +1,287 @@
+﻿/* ==========================================================================
+   ADVANCED NEO-MODERN DASHBOARD DESIGN
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --dash-bg: #f8fafc;
+    --dash-primary: #6366f1;
+    --dash-primary-glow: rgba(99, 102, 241, 0.4);
+    --dash-secondary: #a855f7;
+    --dash-success: #10b981;
+    --dash-error: #ef4444;
+    --dash-warning: #f59e0b;
+    --dash-navy: #0f172a;
+    --dash-slate: #334155;
+    --dash-grey: #64748b;
+    --dash-white: #ffffff;
+    --dash-card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.02);
+    --dash-hover-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+    --dash-transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.dashboard-page {
+    padding: 2.5rem;
+    background: var(--dash-bg);
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   ULTRA PREMIUM HEADER
+   ========================================================================== */
+.dashboard-header {
+    margin-bottom: 3.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeInUp 0.8s backwards;
+}
+
+.header-content h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--dash-navy);
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+.date-range {
+    background: var(--dash-white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 18px;
+    box-shadow: var(--dash-shadow);
+    color: var(--dash-grey);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Quick Actions & Interactions */
+.header-actions {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.btn-premium {
+    padding: 0.85rem 1.5rem;
+    border-radius: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: var(--dash-transition);
+    border: 1px solid transparent;
+}
+
+.btn-refresh-sync {
+    background: white;
+    color: var(--dash-primary);
+    border-color: rgba(99, 102, 241, 0.1);
+}
+
+.btn-refresh-sync:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--dash-hover-shadow);
+    border-color: var(--dash-primary);
+}
+
+.btn-export-report {
+    background: var(--dash-primary);
+    color: white;
+}
+
+.btn-export-report:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px -5px var(--dash-primary-glow);
+}
+
+/* Stat Cards - Elevated Design */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.stat-card {
+    background: var(--dash-white);
+    border-radius: 24px;
+    padding: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: var(--dash-transition);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    box-shadow: var(--dash-card-shadow);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--dash-hover-shadow);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.card-total-users .card-icon {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.card-revenue .card-icon {
+    background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+.card-orders .card-icon {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+
+.card-conversion .card-icon {
+    background: linear-gradient(135deg, #ef4444, #f87171);
+}
+
+.card-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--dash-navy);
+    line-height: 1.2;
+}
+
+.card-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--dash-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.card-change {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.card-change.positive {
+    color: var(--dash-success);
+}
+
+.card-change.negative {
+    color: var(--dash-error);
+}
+
+/* ==========================================================================
+   MAIN DASHBOARD GRID - CLEAN & SPACIOUS
+   ========================================================================== */
+.dashboard-content-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.dash-card {
+    background: var(--dash-white);
+    border-radius: 24px;
+    box-shadow: var(--dash-card-shadow);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    transition: var(--dash-transition);
+}
+
+.dash-card:hover {
+    box-shadow: var(--dash-hover-shadow);
+}
+
+.dash-card-header {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dash-card-header h3 {
+    font-weight: 700;
+    color: var(--dash-navy);
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.dash-card-body {
+    padding: 2rem;
+}
+
+/* Intelligence Hub - Glass Style */
+.intelligence-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.03) 0%, rgba(168, 85, 247, 0.03) 100%) !important;
+    border-color: rgba(99, 102, 241, 0.1) !important;
+}
+
+.ai-spark-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--dash-primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 16px var(--dash-primary-glow);
+}
+
+.neon-text {
+    background: linear-gradient(to right, #6366f1, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* Activity Feed Improvements */
+.activity-item {
+    transition: var(--dash-transition);
+    border-radius: 16px;
+    padding: 10px;
+}
+
+.activity-item:hover {
+    background: rgba(99, 102, 241, 0.05);
+    transform: translateX(5px);
+}
+
+/* Table Refresh */
+.orders-table th {
+    background: #f8fafc;
+    color: var(--dash-grey);
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    padding: 1.25rem 1rem;
+}
+
+.orders-table td {
+    padding: 1.25rem 1rem;
+    font-weight: 500;
+}
+
+@media (max-width: 1200px) {
+
+    .chart-container,
+    .activity-feed,
+    .recent-orders,
+    .quick-notes {
+        grid-column: span 12;
+    }
+}

@@ -1,0 +1,641 @@
+﻿// about.js - Advanced About Page Functionality
+
+$(document).ready(function() {
+        console.log('About page loaded - ClothShop');
+
+        // Initialize all features
+        initAboutPage();
+    });
+
+function initAboutPage() {
+    // 1. Animated Counters initAnimatedCounters();
+    // 2. Smooth Scrolling initSmoothScrolling();
+    // 3. Value Cards Animation initValueCards();
+    // 4. Team Cards Interaction initTeamCards();
+    // 5. Newsletter Subscription initNewsletter();
+    // 6. Chart Visualization initSatisfactionChart();
+    // 7. Scroll Animations initScrollAnimations();
+    // 8. FAQ Interactions initFAQAccordion();
+    // 9. Testimonial Slider initTestimonialSlider();
+    // 10. Parallax Effects initParallax();
+}
+
+
+function initAnimatedCounters() {
+    $('.counter').each(function() {
+            var $this =$(this);
+            var target=parseInt($this.data('target'));
+            var duration=2000;
+            var start=0;
+            var increment=target / (duration / 16); // 60fps
+
+            var timer=setInterval(function() {
+                    start +=increment;
+
+                    if (start >=target) {
+                        start=target;
+                        clearInterval(timer);
+                    }
+
+                    $this.text(Math.floor(start).toLocaleString());
+                }
+
+                , 16);
+        });
+}
+
+
+function initSmoothScrolling() {
+    $('a[href^="#"]').on('click', function(e) {
+            e.preventDefault();
+            var target=$(this).attr('href');
+
+            if (target==='#') return;
+
+            $('html, body').animate({
+                scrollTop: $(target).offset().top - 80
+            }
+
+            , 1000, 'easeInOutExpo');
+    });
+}
+
+
+function initValueCards() {
+    $('.value-card').each(function(index) {
+            var $card =$(this);
+
+            // Staggered animation
+            setTimeout(function() {
+                    $card.addClass('animated');
+                }
+
+                , index * 200);
+
+            // Hover effect with tilt
+            $card.hover(function() {
+                    $(this).css({
+                        'transform': 'translateY(-15px) rotateX(5deg) rotateY(5deg)',
+                        'box-shadow': '0 25px 50px rgba(0,0,0,0.2)'
+                    });
+            }
+
+            ,
+            function() {
+                $(this).css({
+                    'transform': 'translateY(0) rotateX(0) rotateY(0)',
+                    'box-shadow': '0 10px 30px rgba(0,0,0,0.1)'
+                });
+        });
+});
+}
+
+// ===== 4. TEAM CARDS INTERACTION =====
+function initTeamCards() {
+    $('.team-card').click(function() {
+            var $card =$(this);
+            var name=$card.find('h4').text();
+            var role=$card.find('.text-muted').text();
+            var bio=$card.find('p').eq(1).text();
+
+            showTeamModal({
+                name: name,
+                role: role,
+                bio: bio
+            });
+    });
+}
+
+function showTeamModal(member) {
+    var modalHTML=` <div class="team-modal-overlay" id="teamModal"><div class="modal-container"><div class="modal-content"><button class="modal-close">&times;
+
+    </button><div class="modal-header"><h3>$ {
+        member .name
+    }
+
+    </h3><p class="role">$ {
+        member .role
+    }
+
+    </p></div><div class="modal-body"><p>$ {
+        member .bio
+    }
+
+    </p><div class="contact-info"><p><i class="fas fa-envelope"></i>$ {
+        member .name.toLowerCase().replace(' ', '.')
+    }
+
+    @clothshop.com</p><p><i class="fas fa-phone"></i>+1 (555) 123-4567</p></div></div></div></div></div>`;
+
+    $('body').append(modalHTML);
+
+    // Animation
+    setTimeout(function() {
+            $('#teamModal').addClass('show');
+        }
+
+        , 10);
+
+    // Close modal
+    $('.modal-close, .team-modal-overlay').click(function() {
+            $('#teamModal').removeClass('show');
+
+            setTimeout(function() {
+                    $('#teamModal').remove();
+                }
+
+                , 300);
+        });
+}
+
+// ===== 5. NEWSLETTER SUBSCRIPTION =====
+function initNewsletter() {
+    $('#subscribeBtn').click(function(e) {
+            e.preventDefault();
+            var $btn =$(this);
+            var email=$('#newsletterEmail').val();
+
+            if ( !validateEmail(email)) {
+                showNotification('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            // Button animation
+            $btn.html('<i class="fas fa-spinner fa-spin"></i>');
+            $btn.prop('disabled', true);
+
+            // Simulate API call
+            setTimeout(function() {
+                    $.ajax({
+
+                        url: '/api/newsletter/subscribe',
+                        method: 'POST',
+                        data: {
+                            email: email
+                        }
+
+                        ,
+                        success: function(response) {
+                            showNotification('Successfully subscribed! Welcome to ClothShop family.', 'success');
+                            $btn.html('<i class="fas fa-check"></i> Subscribed!');
+                            $('#newsletterEmail').val('').prop('disabled', true);
+
+                            // Track conversion
+                            if (typeof gtag !=='undefined') {
+                                gtag('event', 'conversion', {
+                                    'send_to': 'AW-123456789/AbC-D_efG-h12',
+                                    'value': 1.0,
+                                    'currency': 'USD'
+                                });
+                        }
+                    }
+
+                    ,
+                    error: function() {
+                        showNotification('Subscription failed. Please try again.', 'error');
+                        $btn.html('Subscribe <i class="fas fa-paper-plane ms-2"></i>');
+                        $btn.prop('disabled', false);
+                    }
+                });
+        }
+
+        , 1500);
+});
+}
+
+// ===== 6. SATISFACTION CHART =====
+function initSatisfactionChart() {
+    var ctx=document.getElementById('satisfactionChart');
+    if ( !ctx) return;
+
+    var chart=new Chart(ctx, {
+
+        type: 'doughnut',
+        data: {
+
+            labels: ['Very Satisfied', 'Satisfied', 'Neutral', 'Needs Improvement'],
+            datasets: [ {
+                data: [75, 20, 4, 1],
+                backgroundColor: [ 'rgba(46, 213, 115, 0.8)',
+                'rgba(30, 144, 255, 0.8)',
+                'rgba(255, 165, 2, 0.8)',
+                'rgba(255, 71, 87, 0.8)'
+                ],
+                borderColor: [ 'rgba(46, 213, 115, 1)',
+                'rgba(30, 144, 255, 1)',
+                'rgba(255, 165, 2, 1)',
+                'rgba(255, 71, 87, 1)'
+                ],
+                borderWidth: 2,
+                hoverOffset: 20
+            }
+
+            ]
+        }
+
+        ,
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: '70%',
+            plugins: {
+                legend: {
+
+                    position: 'bottom',
+                    labels: {
+
+                        color: 'white',
+                        padding: 20,
+                        font: {
+                            size: 14
+                        }
+                    }
+                }
+
+                ,
+                tooltip: {
+
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleColor: 'white',
+                    bodyColor: 'white',
+                    callbacks: {
+                        label: function(context) {
+                            return context.label + ': ' + context.parsed + '%';
+                        }
+                    }
+                }
+            }
+
+            ,
+            animation: {
+                animateScale: true,
+                animateRotate: true,
+                duration: 2000,
+                easing: 'easeOutQuart'
+            }
+        }
+    });
+
+window.satisfactionChart=chart;
+}
+
+// ===== 7. SCROLL ANIMATIONS =====
+function initScrollAnimations() {
+    // Add scroll-animate class to elements $('.value-card, .team-card, .testimonial-card').addClass('scroll-animate');
+    // Check visibility on scroll function checkVisibility()
+
+        {
+        $('.scroll-animate').each(function() {
+                var elementTop=$(this).offset().top;
+                var elementBottom=elementTop + $(this).outerHeight();
+                var viewportTop=$(window).scrollTop();
+                var viewportBottom=viewportTop + $(window).height();
+
+                if (elementBottom > viewportTop && elementTop < viewportBottom) {
+                    $(this).addClass('visible');
+                }
+            });
+    }
+
+    // Initial check
+    checkVisibility();
+
+    // Check on scroll
+    $(window).scroll(function() {
+            checkVisibility();
+        });
+}
+
+// ===== 8. FAQ ACCORDION =====
+function initFAQAccordion() {
+    $('.accordion-button').click(function() {
+            var $button =$(this);
+            var $item =$button.closest('.accordion-item');
+
+            // Close all others
+            $('.accordion-item').not($item).find('.accordion-collapse').collapse('hide');
+
+            // Add animation
+            $button.find('i').toggleClass('fa-chevron-down fa-chevron-up');
+        });
+}
+
+// ===== 9. TESTIMONIAL SLIDER =====
+function initTestimonialSlider() {
+    var currentIndex=0;
+    var testimonials=$('.testimonial-card');
+    var total=testimonials.length;
+
+    if (total > 3) {
+        // Create navigation var navHTML = ` <div class="testimonial-nav text-center mt-4"> <button class="btn btn-outline-primary prev-testimonial me-2"> <i class="fas fa-chevron-left"></i> </button> <span class="current-slide">1</span> / <span class="total-slides">$
+
+            {
+            Math .ceil(total/3)
+        }
+
+        </span><button class="btn btn-outline-primary next-testimonial ms-2"><i class="fas fa-chevron-right"></i></button></div>`;
+
+        $('.testimonial-card:first').parent().parent().after(navHTML);
+
+        // Navigation handlers
+        $('.prev-testimonial').click(function() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateTestimonialDisplay();
+                }
+            });
+
+        $('.next-testimonial').click(function() {
+                if (currentIndex < Math.ceil(total/3) - 1) {
+                    currentIndex++;
+                    updateTestimonialDisplay();
+                }
+            });
+
+        function updateTestimonialDisplay() {
+            testimonials .hide();
+            var start=currentIndex * 3;
+            testimonials .slice(start, start + 3).fadeIn(300);
+            $('.current-slide').text(currentIndex + 1);
+        }
+
+        // Initial display
+        updateTestimonialDisplay();
+    }
+}
+
+// ===== 10. PARALLAX EFFECTS =====
+function initParallax() {
+    $(window).scroll(function() {
+            var scrolled=$(window).scrollTop();
+
+            // Hero section parallax
+            $('.about-hero').css('background-position', 'center ' + (scrolled * 0.5) + 'px');
+
+            // Story image parallax
+            $('.story-image').css('transform', 'perspective(1000px) rotateY(-10deg) translateY(' + (scrolled * 0.1) + 'px)');
+
+            // Value cards parallax
+            $('.value-card').each(function(index) {
+                    $(this).css('transform', 'translateY(' + (scrolled * 0.05 * (index + 1)) + 'px)');
+                });
+        });
+}
+
+// ===== UTILITY FUNCTIONS =====
+function validateEmail(email) {
+    var re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+function showNotification(message, type) {
+    var $notification =$('<div class="notification ' + type + '">' + '<i class="fas ' + (type==='success' ? 'fa-check-circle' : 'fa-exclamation-circle') + '"></i>' + '<span>' + message + '</span>' + '<button class="close-notification">&times;</button>' + '</div>');
+    $('body').append($notification);
+    // Animate in setTimeout(function() {
+    $notification.addClass('show');
+}
+
+,
+10);
+// Auto remove setTimeout(function() {
+$notification.removeClass('show');
+
+setTimeout(function() {
+        $notification.remove();
+    }
+
+    , 300);
+}
+
+,
+5000);
+// Close button $notification.find('.close-notification').click(function() {
+$notification.remove();
+});
+}
+
+// ===== ADD MODAL STYLES =====
+function injectModalStyles() {
+    var styles=` <style>
+
+    /* Team Modal */
+    .team-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .team-modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-container {
+        max-width: 500px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        position: relative;
+        transform: translateY(20px);
+        transition: transform 0.3s ease;
+    }
+
+    .team-modal-overlay.show .modal-content {
+        transform: translateY(0);
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: #666;
+    }
+
+    /* Notifications */
+    .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 10000;
+        transform: translateX(120%);
+        transition: transform 0.3s ease;
+    }
+
+    .notification.show {
+        transform: translateX(0);
+    }
+
+    .notification.success {
+        border-left: 4px solid #2ed573;
+    }
+
+    .notification.error {
+        border-left: 4px solid #ff4757;
+    }
+
+    .close-notification {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: #666;
+    }
+
+    </style>`;
+
+    $('head').append(styles);
+}
+
+// Initialize styles
+$(window).on('load', function() {
+        injectModalStyles();
+    });
+
+/* GLOBAL */
+.about-hero {
+    background: linear-gradient(120deg, #111827, #1f2937);
+    color: #fff;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-hero h1 {
+    animation: fadeDown 1s ease forwards;
+}
+
+.about-hero p {
+    animation: fadeUp 1.2s ease forwards;
+}
+
+/* SECTION TITLES */
+.section-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* STORY IMAGE */
+.story-image img {
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.story-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* COUNTERS */
+.stats-row h3 {
+    font-size: 38px;
+}
+
+/* VALUES */
+.value-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+}
+
+.value-icon i {
+    transition: transform 0.4s ease;
+}
+
+.value-card:hover .value-icon i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* TEAM */
+.team-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+}
+
+.team-img img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.team-card:hover .team-img img {
+    transform: scale(1.1);
+}
+
+.social-links a {
+    font-size: 18px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #2563eb;
+    transform: translateY(-4px);
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

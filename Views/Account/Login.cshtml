@@ -1,0 +1,83 @@
+﻿
+@{
+    ViewData["Title"] = "Login";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="~/css/account.css">
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-header text-center">
+            <div class="auth-logo mb-3">
+                <i class="fas fa-lock fa-3x text-primary p-3 bg-light rounded-circle shadow-sm"></i>
+            </div>
+            <h2 class="fw-bold text-dark">Welcome Back</h2>
+            <p class="text-muted">Login to your account to continue shopping.</p>
+        </div>
+
+        <div id="errorMessage" class="error-message mb-3 text-center" style="display:none;"></div>
+        <div id="successMessage" class="success-message mb-3" style="display:none;"></div>
+
+        <div class="auth-body">
+            <!-- Email -->
+            <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                <label for="email"><i class="fas fa-envelope me-2 text-primary opacity-50"></i>Email address</label>
+                <div id="emailError" class="error-message"></div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-floating mb-3">
+                <input type="password" class="form-control" id="password" placeholder="Password" required>
+                <label for="password"><i class="fas fa-key me-2 text-primary opacity-50"></i>Password</label>
+                <div id="passwordError" class="error-message"></div>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="d-flex justify-content-between align-items-center mb-4 px-1">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label small text-muted" for="rememberMe">
+                        Remember me
+                    </label>
+                </div>
+                <a href="/Account/ForgotPassword" class="small text-primary fw-bold text-decoration-none">Forgot password?</a>
+            </div>
+
+            <!-- Login Button -->
+            <button id="loginBtn" class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm py-3 fw-bold mb-4" onclick="login()">
+                <span>Login Securely</span>
+                <i class="fas fa-sign-in-alt ms-2 animate-arrow"></i>
+            </button>
+
+            <!-- Divider -->
+            <div class="position-relative mb-4">
+                <hr class="text-muted opacity-25">
+                <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted small fw-bold text-uppercase ls-1">social login</span>
+            </div>
+
+            <!-- Social Buttons -->
+            <div class="d-flex gap-3 mb-4">
+                <button class="btn btn-outline-light border-2 text-dark w-100 rounded-pill py-2 shadow-xs d-flex align-items-center justify-content-center">
+                    <i class="fab fa-google text-danger fs-5"></i>
+                </button>
+                <button class="btn btn-outline-light border-2 text-dark w-100 rounded-pill py-2 shadow-xs d-flex align-items-center justify-content-center">
+                    <i class="fab fa-facebook text-primary fs-5"></i>
+                </button>
+            </div>
+
+            <!-- Register Link -->
+            <div class="text-center">
+                <p class="mb-0 text-muted">Don't have an account? 
+                    <a asp-action="Register" class="text-primary fw-bold text-decoration-none hover-underline">Register now</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/account.js"></script>
+}

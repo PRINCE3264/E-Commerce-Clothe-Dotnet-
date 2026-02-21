@@ -1,0 +1,26 @@
+﻿
+@{
+    ViewData["Title"] = "Create Profile";
+}
+
+<h2>Create Profile</h2>
+
+<form id="profileForm" enctype="multipart/form-data">
+    <input name="FullName" placeholder="Full Name" required />
+    <input name="Phone" placeholder="Phone" />
+    <input name="AddressLine" placeholder="Address" />
+    <input name="City" placeholder="City" />
+    <input name="State" placeholder="State" />
+    <input name="PostalCode" placeholder="Postal Code" />
+    <input name="Country" placeholder="Country" />
+    <input type="file" name="profileImage" />
+
+    <button type="submit">Save Profile</button>
+</form>
+
+<script src="~/lib/jquery/jquery.min.js"></script>
+
+@section Scripts {
+    <script src="~/js/Profile.js"></script>
+} 
+

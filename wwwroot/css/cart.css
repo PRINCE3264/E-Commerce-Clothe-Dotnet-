@@ -1,0 +1,352 @@
+/* ==========================================================================
+   BOUTIQUE FASHION HOUSE - ELITE CART UI
+   ========================================================================== */
+
+:root {
+    --pro-primary: #ff6b6b;
+    --pro-secondary: #0f172a;
+    --pro-accent: #6366f1;
+    --pro-bg: #f8fafc;
+    --pro-card-bg: #ffffff;
+    --pro-text: #1e293b;
+    --pro-text-muted: #64748b;
+    --pro-border: #f1f5f9;
+    --pro-shadow: 0 40px 100px rgba(0, 0, 0, 0.05);
+    --pro-radius: 20px;
+}
+
+.pro-cart-wrapper {
+    font-family: 'Outfit', sans-serif;
+    color: var(--pro-text);
+    background: var(--pro-bg);
+}
+
+/* ================= HEADER STYLE ================= */
+.pro-cart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--pro-secondary);
+    letter-spacing: -1px;
+    text-align: center;
+}
+
+.pro-cart-subtitle {
+    font-size: 1.1rem;
+    color: var(--pro-text-muted);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ================= ELITE FASHION TABLE ================= */
+.pro-cart-table-card {
+    background: var(--pro-card-bg);
+    border-radius: var(--pro-radius);
+    border: 1px solid var(--pro-border);
+    box-shadow: var(--pro-shadow);
+    overflow: hidden;
+}
+
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--pro-text-muted);
+    padding: 15px 20px;
+    border-bottom: 2px solid var(--pro-border);
+    background: #f8fafc;
+}
+
+.table tbody td {
+    padding: 20px;
+    border-bottom: 1px solid var(--pro-border);
+    transition: all 0.3s ease;
+}
+
+tr:hover td {
+    background: #fbfcfe;
+}
+
+/* ================= PRODUCT DISPLAY ================= */
+.table-img-box {
+    width: 80px;
+    height: 100px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 1px solid var(--pro-border);
+    transition: transform 0.4s ease;
+}
+
+tr:hover .table-img-box {
+    transform: scale(1.05);
+}
+
+.table-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.table-item-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--pro-secondary);
+    margin-bottom: 4px;
+}
+
+.table-item-total {
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    color: var(--pro-secondary) !important;
+}
+
+/* ================= DESIGNER BADGES ================= */
+.item-meta {
+    display: flex;
+    gap: 8px;
+}
+
+.cart-badge-text {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.cart-badge-outline {
+    background: transparent;
+    color: #64748b;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: 1px solid #e2e8f0;
+    text-transform: uppercase;
+}
+
+/* ================= ADVANCED QTY ================= */
+.item-qty-box {
+    display: inline-flex;
+    align-items: center;
+    background: #f8fafc;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--pro-border);
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    background: #fff;
+    color: var(--pro-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+}
+
+.qty-btn:hover {
+    background: var(--pro-secondary);
+    color: #fff;
+}
+
+.qty-val {
+    width: 35px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* ================= SUMMARY CARD UI ================= */
+.pro-cart-summary-card {
+    background: #fff;
+    border: 1px solid var(--pro-border);
+    border-radius: 20px;
+    box-shadow: var(--pro-shadow);
+}
+
+.summary-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--pro-secondary);
+    font-family: 'Playfair Display', serif;
+}
+
+.total-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--pro-text-muted);
+    font-weight: 700;
+}
+
+.total-value-small {
+    font-weight: 900;
+    color: var(--pro-secondary);
+}
+
+/* ================= ELITE CHECKOUT BUTTON ================= */
+.pro-btn-checkout {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    border: none;
+    padding: 15px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+.pro-btn-checkout:hover {
+    background: var(--pro-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.2);
+}
+
+/* ================= SPECIAL EDITION DELETE ================= */
+.btn-remove-pro {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #fee2e2;
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-remove-pro:hover {
+    background: #ef4444;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.pro-btn-outline {
+    padding: 12px 25px;
+    border-radius: 10px;
+    border: 1.5px solid #e2e8f0;
+    color: #64748b;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: 0.3s;
+    background: transparent;
+}
+
+.pro-btn-outline:hover {
+    border-color: var(--pro-secondary);
+    color: var(--pro-secondary);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 991px) {
+    .pro-cart-summary-card {
+        margin-top: 30px;
+        position: static !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .pro-cart-title {
+        font-size: 2.2rem;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody tr {
+        display: block;
+        background: #fff;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        border: 1px solid var(--pro-border) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
+    }
+
+    .table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px !important;
+        border-bottom: 1px solid #f8fafc !important;
+        text-align: right;
+        width: 100% !important;
+    }
+
+    .table tbody td::before {
+        content: attr(data-label);
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        color: var(--pro-text-muted);
+        letter-spacing: 1px;
+    }
+
+    /* Special Layout for Selection (Image + Name) */
+    .table tbody td[data-label="Selection"] {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px !important;
+        background: #fbfcfe;
+    }
+
+    .table tbody td[data-label="Selection"]::before {
+        margin-bottom: 12px;
+    }
+
+    .table tbody td[data-label="Selection"] .d-flex {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    /* Quantity and Totals */
+    .table tbody td[data-label="Quantity"] .item-qty-box {
+        margin-left: auto;
+    }
+
+    .table-item-price,
+    .table-item-total {
+        font-weight: 800;
+    }
+
+    /* Action/Remove Column */
+    .table tbody td:last-child {
+        border-bottom: none !important;
+        justify-content: flex-start;
+        padding-top: 15px !important;
+        padding-bottom: 15px !important;
+    }
+
+    .table tbody td:last-child::before {
+        display: none;
+        /* Hide label for trash btn */
+    }
+
+    .table-img-box {
+        width: 75px;
+        height: 95px;
+    }
+
+    .table-item-name {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+}

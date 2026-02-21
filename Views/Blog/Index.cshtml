@@ -1,0 +1,79 @@
+@section Styles {
+    <link rel="stylesheet" href="~/css/blog-premium.css" asp-append-version="true" />
+}
+
+<div class="blog-hero">
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h1 class="display-2   ">
+                    
+                    Pandit <span class="text-primary fst-bold  ">Journal</span>
+                </h1>
+                <p class="lead mb-7 mx-auto animate__animated animate__fadeInUp" style="color: #1a1a1a; max-width: 600px; font-weight: 500;">
+                    Latest news, fashion trends, and lifestyle updates from our editors.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" style="margin-top: -3rem;">
+    <div class="search-filter-box animate__animated animate__fadeInUp">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+                <div class="input-group search-group">
+                    <span class="input-group-text border-0 bg-transparent ps-3"><i class="fas fa-search text-primary"></i></span>
+                    <input type="text" class="form-control border-0 shadow-none ps-2 py-2" id="publicBlogSearch" placeholder="Search articles, trends, news...">
+                </div>
+            </div>
+            <div class="col-lg-7 text-lg-end" id="publicBlogFilters">
+                <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <button class="btn btn-sm btn-light rounded-pill px-4 py-2 fw-semibold active" data-category="">All Stories</button>
+                    <button class="btn btn-sm btn-light rounded-pill px-4 py-2 fw-semibold" data-category="Fashion">Fashion</button>
+                    <button class="btn btn-sm btn-light rounded-pill px-4 py-2 fw-semibold" data-category="News">News</button>
+                    <button class="btn btn-sm btn-light rounded-pill px-4 py-2 fw-semibold" data-category="Lifestyle">Lifestyle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="blog-grid-container py-5">
+    <div class="container">
+        <div class="row g-4 justify-content-center" id="publicBlogGrid">
+            <!-- Dynamic Content -->
+        </div>
+    </div>
+</div>
+
+<style>
+    .blog-card {
+        border: 0;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+    .blog-card:hover {
+        transform: translateY(-10px);
+    }
+    .blog-img-wrapper {
+        height: 220px;
+        overflow: hidden;
+    }
+    .blog-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .blog-category-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        z-index: 1;
+    }
+</style>
+
+@section Scripts {
+    <script src="~/js/blog-user.js" asp-append-version="true"></script>
+}

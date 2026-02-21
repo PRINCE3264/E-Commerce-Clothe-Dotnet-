@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<link rel="stylesheet" href="~/css/profile.css" />
+
+<div class="profile-container">
+    <h2>Edit Profile</h2>
+
+    <!-- Success/Error message container (for dynamic messages) -->
+    <div id="messageContainer"></div>
+
+    <!-- PROFILE IMAGE/INITIALS PLACEHOLDER -->
+    <div class="profile-image-box">
+        <!-- Initials placeholder (shown by default) -->
+        <div id="initialsPlaceholder" class="initials-placeholder blue">
+            JD
+        </div>
+
+        <!-- Actual image (hidden by default) -->
+        <img id="profileImage" src=""
+             style="display: none; width:150px;height:150px;border-radius:50%;object-fit:cover;"
+             alt="Profile Image" />
+
+        <!-- Label showing it's initials based -->
+        <div class="initials-label">
+            Initials from your name
+        </div>
+
+        <!-- Color selector -->
+        <div class="color-selector">
+            <div class="color-option color-blue selected" data-color="blue"></div>
+            <div class="color-option color-green" data-color="green"></div>
+            <div class="color-option color-purple" data-color="purple"></div>
+            <div class="color-option color-orange" data-color="orange"></div>
+            <div class="color-option color-red" data-color="red"></div>
+            <div class="color-option color-teal" data-color="teal"></div>
+        </div>
+
+        <!-- Upload label -->
+        <label for="profileImageInput" class="image-upload-label">
+            📷 Upload Photo Instead
+        </label>
+    </div>
+
+    <form id="updateProfileForm"
+          enctype="multipart/form-data"
+          class="profile-form">
+
+        <!-- Full Name Field -->
+        <div class="form-group">
+            <label for="FullName" class="form-label">Full Name *</label>
+            <input id="FullName" name="FullName" placeholder="Enter your full name" required
+                   class="form-input" />
+            <div class="form-hint">This will be used for your initials</div>
+        </div>
+
+        <!-- Phone Field -->
+        <div class="form-group">
+            <label for="Phone" class="form-label">Phone Number</label>
+            <input id="Phone" name="Phone" placeholder="Enter phone number" type="tel"
+                   class="form-input" />
+            <div class="form-hint">Format: +1 (123) 456-7890</div>
+        </div>
+
+        <!-- Address Field -->
+        <div class="form-group">
+            <label for="AddressLine" class="form-label">Street Address</label>
+            <input id="AddressLine" name="AddressLine" placeholder="Enter street address"
+                   class="form-input" />
+        </div>
+
+        <!-- City Field -->
+        <div class="form-group">
+            <label for="City" class="form-label">City</label>
+            <input id="City" name="City" placeholder="Enter city"
+                   class="form-input" />
+        </div>
+
+        <!-- State Field -->
+        <div class="form-group">
+            <label for="State" class="form-label">State / Province</label>
+            <input id="State" name="State" placeholder="Enter state or province"
+                   class="form-input" />
+        </div>
+
+        <!-- Postal Code Field -->
+        <div class="form-group">
+            <label for="PostalCode" class="form-label">Postal / Zip Code</label>
+            <input id="PostalCode" name="PostalCode" placeholder="Enter postal code"
+                   class="form-input" />
+        </div>
+
+        <!-- Country Field -->
+        <div class="form-group">
+            <label for="Country" class="form-label">Country</label>
+            <input id="Country" name="Country" placeholder="Enter country"
+                   class="form-input" />
+        </div>
+
+        <!-- Hidden field for initials data -->
+        <input type="hidden" id="initialsData" name="initialsData" value='{"initials":"JD","color":"blue"}' />
+
+        <!-- IMAGE UPLOAD -->
+        <input type="file"
+               id="profileImageInput"
+               name="profileImage"
+               accept="image/*"
+               style="display: none;" />
+
+        <button type="submit" class="submit-btn" id="updateProfileBtn">
+            <span class="button-text">Update Profile</span>
+            <span class="button-loader" style="display:none;">⏳</span>
+        </button>
+    </form>
+
+    <a href="/Profile/Dashboard" class="dashboard-link">
+        ← Back to Dashboard
+    </a>
+
+    <!-- Keyboard shortcut hint -->
+    <div class="keyboard-hint">
+        💡 Tip: Type your name to see initials appear automatically
+    </div>
+</div>
+
+@section Scripts {
+    <!-- jQuery (REQUIRED) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Profile JS -->
+    <script src="~/js/profile.js"></script>
+}

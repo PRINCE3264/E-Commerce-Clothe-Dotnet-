@@ -1,0 +1,139 @@
+﻿
+@{
+    ViewData["Title"] = "Register";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="~/css/account.css">
+
+<div class="auth-page">
+    <div class="auth-card register-wide">
+        <div class="auth-header text-center">
+            <div class="auth-logo mb-3">
+                <i class="fas fa-user-plus fa-3x text-primary p-3 bg-light rounded-circle shadow-sm"></i>
+            </div>
+            <h2 class="fw-bold text-dark">Join Pandit Shop</h2>
+            <p class="text-muted">Create your account to start shopping premium items.</p>
+        </div>
+
+        <div id="successMessage" class="success-message mb-4" style="display: none;"></div>
+
+        <div class="auth-body">
+            <form id="registerForm" onsubmit="event.preventDefault(); register();">
+                <div class="row gx-lg-5">
+                    <!-- Personal Info Section -->
+                    <div class="col-md-6 mb-4">
+                        <h5 class="section-title mb-3"><i class="fas fa-user-circle me-2"></i>Personal Information</h5>
+                        
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="fullName" placeholder="John Doe" required>
+                            <label for="fullName"><i class="fas fa-user me-2 text-primary opacity-50"></i>Full Name</label>
+                            <div id="fullNameError" class="error-message"></div>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                            <label for="email"><i class="fas fa-envelope me-2 text-primary opacity-50"></i>Email address</label>
+                            <div id="emailError" class="error-message"></div>
+                        </div>
+
+                        <div class="phone-input-group mb-3">
+                            <div class="country-select">
+                                <select id="countryCode" class="form-select border-2">
+                                    <option value="+91" selected>🇮🇳 +91</option>
+                                    <option value="+1">🇺🇸 +1</option>
+                                    <option value="+44">🇬🇧 +44</option>
+                                </select>
+                            </div>
+                            <div class="phone-number w-100">
+                                <input type="tel" class="form-control" id="phone" placeholder="98765 43210" required>
+                            </div>
+                        </div>
+                        <div id="phoneError" class="error-message"></div>
+
+                        <div class="form-floating mb-1">
+                            <input type="password" class="form-control" id="password" placeholder="Password" required>
+                            <label for="password"><i class="fas fa-lock me-2 text-primary opacity-50"></i>Password</label>
+                            <div id="passwordError" class="error-message"></div>
+                        </div>
+
+                        <div class="password-strength-container mb-3">
+                            <div class="password-strength">
+                                <div id="strengthMeter" class="strength-meter"></div>
+                            </div>
+                            <small class="text-muted" style="font-size: 0.7rem;">Use 8+ characters with numbers & symbols</small>
+                        </div>
+                    </div>
+
+                    <!-- Address Section -->
+                    <div class="col-md-6 mb-4">
+                        <h5 class="section-title mb-3"><i class="fas fa-map-marker-alt me-2"></i>Shipping Address</h5>
+                        
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="addressLine" placeholder="Street Address">
+                            <label for="addressLine"><i class="fas fa-home me-2 text-primary opacity-50"></i>Street Address</label>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="city" placeholder="City">
+                                    <label for="city">City</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="state" placeholder="State">
+                                    <label for="state">State</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="postalCode" placeholder="Postal Code">
+                                    <label for="postalCode">Postal Code</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating mb-3">
+                                    <select class="form-select" id="country">
+                                        <option value="India" selected>India</option>
+                                        <option value="USA">USA</option>
+                                        <option value="UK">UK</option>
+                                    </select>
+                                    <label for="country">Country</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms -->
+                <div class="form-check mb-4 ms-1">
+                    <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                    <label class="form-check-label text-muted small" for="termsCheck">
+                        I agree to the <a href="#" class="text-primary text-decoration-none fw-bold">Terms of Service</a> and <a href="#" class="text-primary text-decoration-none fw-bold">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <!-- Register Button -->
+                <button id="registerBtn" type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm py-3 fw-bold">
+                    <span>Create My Account</span>
+                    <i class="fas fa-arrow-right ms-2 animate-arrow"></i>
+                </button>
+            </form>
+
+            <!-- Login Link -->
+            <div class="text-center mt-4 pt-2">
+                <p class="mb-0 text-muted">Already have an account? 
+                    <a asp-action="Login" class="text-primary fw-bold text-decoration-none hover-underline">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+}

@@ -1,0 +1,107 @@
+@model Pandit.Models.ViewModels.PaymentViewModel
+@{
+    ViewData["Title"] = "Payment Details";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="mb-4">
+        <a href="/Admin/Payment" class="text-decoration-none text-muted mb-3 d-inline-block">
+            <i class="fas fa-arrow-left me-2"></i>Back to Payments
+        </a>
+        <h2 class="fw-bold">Payment Details</h2>
+        <p class="text-muted">Transaction ID: <code class="text-primary">@Model.TransactionId</code></p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                <h5 class="fw-bold mb-4">Transaction Information</h5>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label class="text-muted small d-block">Store Order ID</label>
+                        <a href="/Admin/Orders/Details/@Model.OrderId" class="fw-bold h5 text-decoration-none">#@Model.OrderId</a>
+                    </div>
+                    <div class="col-6 text-end">
+                        <label class="text-muted small d-block">Amount Paid</label>
+                        <div class="fw-bold h5">@Model.Currency @Model.Amount.ToString("N2")</div>
+                    </div>
+                    <div class="col-6">
+                        <label class="text-muted small d-block">Payment Method</label>
+                        <div class="fw-bold">@Model.PaymentMethod</div>
+                    </div>
+                    <div class="col-6 text-end">
+                        <label class="text-muted small d-block">Payment Status</label>
+                        @{
+                            var statusClass = Model.PaymentStatus switch
+                            {
+                                "Success" => "bg-success",
+                                "Pending" => "bg-warning",
+                                "Failed" => "bg-danger",
+                                _ => "bg-secondary"
+                            };
+                        }
+                        <span class="badge @statusClass rounded-pill px-3">@Model.PaymentStatus</span>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h5 class="fw-bold mb-3">Gateway (Razorpay) Details</h5>
+                <div class="bg-light p-3 rounded-3">
+                    <div class="row">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <div class="small text-muted mb-1">Razorpay Order ID</div>
+                            <div class="fw-bold">@(Model.RazorpayOrderId ?? "N/A")</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="small text-muted mb-1">Razorpay Payment ID</div>
+                            <div class="fw-bold">@(Model.RazorpayPaymentId ?? "N/A")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h5 class="fw-bold mb-4">Timeline</h5>
+                <div class="timeline-item d-flex gap-3 mb-4">
+                    <div class="timeline-icon bg-success text-white p-2 rounded-circle shadow-sm" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-check small"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold small">Transaction Completed</div>
+                        <div class="text-muted xtra-small">@Model.PaymentDate.ToString("F")</div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item d-flex gap-3">
+                    <div class="timeline-icon bg-primary text-white p-2 rounded-circle shadow-sm" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-plus small"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold small">Order Created</div>
+                        <div class="text-muted xtra-small">@Model.CreatedAt.ToString("F")</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <button class="btn btn-outline-primary w-100 rounded-pill mb-2" onclick="location.reload()">
+                    <i class="fas fa-sync-alt me-2"></i>Refresh Details
+                </button>
+                <a href="/Admin/Payment/Receipt/@Model.OrderId" target="_blank" class="btn btn-dark w-100 rounded-pill mb-2">
+                    <i class="fas fa-print me-2"></i>Print Receipt
+                </a>
+                <a href="/Admin/Payment/Receipt/@Model.OrderId?download=true" target="_blank" class="btn btn-primary w-100 rounded-pill">
+                    <i class="fas fa-file-download me-2"></i>Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .xtra-small { font-size: 0.75rem; }
+</style>

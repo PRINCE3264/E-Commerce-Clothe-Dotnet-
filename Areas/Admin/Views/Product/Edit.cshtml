@@ -1,0 +1,187 @@
+﻿
+
+
+
+
+
+<div class="modal fade" id="editProductModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-edit me-2"></i>
+                    <span id="editModalTitle">Edit Product</span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="editFormContainer">
+                    <!-- Form will be loaded here -->
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2">Loading product details...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="button" class="btn btn-primary" id="updateProductBtn">
+                    <i class="fas fa-save"></i> Update Product
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden template for edit form -->
+<template id="editFormTemplate">
+    <form id="editProductForm" class="needs-validation" novalidate>
+        <input type="hidden" id="editProductId">
+
+        <div class="row g-3">
+            <!-- Product Name -->
+            <div class="col-12">
+                <label for="editProductName" class="form-label">Product Name *</label>
+                <input type="text" class="form-control" id="editProductName" required>
+                <div class="invalid-feedback">Please enter product name</div>
+            </div>
+
+            <!-- Category -->
+            <div class="col-md-6">
+                <label for="editCategoryId" class="form-label">Category *</label>
+                <select class="form-select" id="editCategoryId" required>
+                    <option value="">Select Category</option>
+                </select>
+                <div class="invalid-feedback">Please select a category</div>
+            </div>
+
+            <!-- Brand -->
+            <div class="col-md-6">
+                <label for="editBrand" class="form-label">Brand</label>
+                <input type="text" class="form-control" id="editBrand">
+            </div>
+
+            <!-- Price -->
+            <div class="col-md-4">
+                <label for="editPrice" class="form-label">Price ($) *</label>
+                <input type="number" class="form-control" id="editPrice" step="0.01" required>
+                <div class="invalid-feedback">Please enter valid price</div>
+            </div>
+
+            <!-- Discount Price -->
+            <div class="col-md-4">
+                <label for="editDiscountPrice" class="form-label">Discount Price ($)</label>
+                <input type="number" class="form-control" id="editDiscountPrice" step="0.01">
+                <div class="form-text">Leave empty for no discount</div>
+            </div>
+
+            <!-- Stock -->
+            <div class="col-md-4">
+                <label for="editStock" class="form-label">Stock Quantity *</label>
+                <input type="number" class="form-control" id="editStock" required>
+                <div class="invalid-feedback">Please enter stock quantity</div>
+            </div>
+
+            <!-- Description -->
+            <div class="col-12">
+                <label for="editDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="editDescription" rows="3"></textarea>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="col-12">
+                <label class="form-label">Product Images</label>
+                <div class="image-upload-section mb-3">
+                    <div class="current-images" id="editCurrentImages">
+                        <!-- Current images will be loaded here -->
+                    </div>
+                    <div class="upload-area" id="editUploadArea">
+                        <i class="fas fa-cloud-upload-alt fa-3x text-muted"></i>
+                        <p class="mt-2 mb-1">Drag & drop images here</p>
+                        <p class="text-muted small mb-2">or</p>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="editBrowseImages">
+                            <i class="fas fa-folder-open me-1"></i> Browse Files
+                        </button>
+                        <input type="file" id="editImageUpload" multiple accept="image/*" hidden>
+                        <p class="text-muted small mt-2">Max 5 images, 5MB each</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-6">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="editIsActive" checked>
+                    <label class="form-check-label" for="editIsActive">Active Product</label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="editIsFeatured">
+                    <label class="form-check-label" for="editIsFeatured">Featured Product</label>
+                </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="col-md-6">
+                <label for="editTags" class="form-label">Tags</label>
+                <input type="text" class="form-control" id="editTags" placeholder="Separate with commas">
+                <div class="form-text">e.g., summer, casual, premium</div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="col-md-6">
+                <label for="editColor" class="form-label">Color</label>
+                <input type="text" class="form-control" id="editColor">
+            </div>
+
+            <div class="col-md-6">
+                <label for="editSize" class="form-label">Size</label>
+                <select class="form-select" id="editSize" multiple>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M" selected>M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                </select>
+            </div>
+
+            <!-- Variants Tab -->
+            <div class="col-12 mt-4">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0"><i class="fas fa-layer-group me-2"></i> Product Variants</h6>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="addVariantBtn">
+                            <i class="fas fa-plus"></i> Add Variant
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-bordered mb-0" id="variantsTable">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th>Color</th>
+                                        <th>Size</th>
+                                        <th>Stock</th>
+                                        <th>Price Override</th>
+                                        <th>Image URL</th>
+                                        <th style="width: 50px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="variantsTableBody">
+                                    <!-- Dynamic rows will be added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="p-3 text-center text-muted small" id="noVariantsMsg">
+                            No variants added. Click "Add Variant" to create specific color/size combinations.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</template>

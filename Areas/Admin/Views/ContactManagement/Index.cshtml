@@ -1,0 +1,163 @@
+@model IEnumerable<Pandit.Models.ContactMessage>
+@{
+    ViewData["Title"] = "Unified Inbox - Admin";
+    Layout = "_AdminLayout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Admin/acontact.css" asp-append-version="true" />
+}
+
+<div class="contact-container">
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-top">
+            <div class="title-area">
+                <h1><i class="fas fa-inbox"></i> Unified Inbox</h1>
+                <p>Manage customer inquiries and feedback from your Neo-Modern dashboard.</p>
+            </div>
+            <div class="action-area">
+                 <button class="btn btn-refresh" onclick="window.location.reload()">
+                    <i class="fas fa-sync-alt"></i> Refresh Inbox
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">@Model.Count()</span>
+                    <span class="stat-label">Total Messages</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon new">
+                    <i class="fas fa-envelope-open-text"></i>
+                    @if (Model.Any(x => !x.IsRead))
+                    {
+                        <div class="status-unread-dot"></div>
+                    }
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">@Model.Count(x => !x.IsRead)</span>
+                    <span class="stat-label">Unread Messages</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon subscribers">
+                    <i class="fas fa-users-viewfinder"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">@Model.Count(x => x.SubscribeToNewsletter)</span>
+                    <span class="stat-label">Newsletter Fans</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchContact" placeholder="Search by name, email, or subject..." />
+        </div>
+        <select id="statusFilter" class="filter-select">
+            <option value="all">All Messages</option>
+            <option value="new">Unread Only</option>
+            <option value="read">Read Only</option>
+        </select>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+        <table class="contact-table">
+            <thead>
+                <tr>
+                    <th class="ps-4" style="width: 22%;">Sender Profile</th>
+                    <th style="width: 33%;">Message Preview</th>
+                    <th style="width: 14%;">Status</th>
+                    <th style="width: 12%;">Method</th>
+                    <th style="width: 12%;">Date Received</th>
+                    <th class="text-end pe-4" style="width: 7%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="contactTableBody">
+                @foreach (var item in Model.OrderByDescending(x => x.CreatedAt))
+                {
+                    <tr data-id="@item.Id" class="contact-row">
+                        <td class="ps-4">
+                            <div class="sender-info">
+                                <div class="avatar-circle @(!item.IsRead ? "new-msg" : "")">
+                                    @item.Name[0].ToString().ToUpper()
+                                </div>
+                                <div class="sender-text">
+                                    <h6>@item.Name</h6>
+                                    <div class="contact-links">
+                                        <a href="mailto:@item.Email" class="contact-link email-link" title="Send Email">
+                                            <i class="fas fa-envelope"></i> @item.Email
+                                        </a>
+                                        @if (!string.IsNullOrEmpty(item.Phone))
+                                        {
+                                            <a href="tel:@item.Phone" class="contact-link phone-link" title="Call Now">
+                                                <i class="fas fa-phone-alt"></i> @item.Phone
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="msg-content">
+                                <span class="msg-subject">@item.Subject</span>
+                                <p class="msg-preview text-truncate m-0">@item.Message</p>
+                            </div>
+                        </td>
+                        <td>
+                            @if (!item.IsRead)
+                            {
+                                <span class="status-badge status-new">
+                                    <i class="fas fa-circle-dot"></i> Unread
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status-badge status-read">
+                                    <i class="fas fa-check-double"></i> Read
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <span class="method-tag">
+                                <i class="fas @(item.PreferredMethod == "WhatsApp" ? "fa-whatsapp" : item.PreferredMethod == "Phone" ? "fa-phone" : "fa-envelope") me-1"></i>
+                                @item.PreferredMethod
+                            </span>
+                        </td>
+                        <td>
+                            <div class="date-text fw-bold text-navy">@item.CreatedAt.ToString("MMM dd, yyyy")</div>
+                            <small class="text-muted">@item.CreatedAt.ToString("hh:mm tt")</small>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="action-buttons">
+                                <a href="/Admin/ContactManagement/Details/@item.Id" class="btn-icon btn-view" title="View Message">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <button onclick="deleteMessage(@item.Id)" class="btn-icon btn-delete" title="Delete Message">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/Admin/acontact.js" asp-append-version="true"></script>
+}

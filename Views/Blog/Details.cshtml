@@ -1,0 +1,21 @@
+@section Styles {
+    <link rel="stylesheet" href="~/css/blog-premium.css" asp-append-version="true" />
+}
+
+<!-- Reading Progress Bar -->
+<div class="reading-progress-container">
+    <div id="readingProgress"></div>
+</div>
+
+<div class="blog-details-wrapper">
+    <div id="blogDetailView" data-blog-id="@ViewBag.BlogId">
+        <!-- Loader -->
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/blog-details.js" asp-append-version="true"></script>
+}

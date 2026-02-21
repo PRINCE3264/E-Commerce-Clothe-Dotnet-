@@ -1,0 +1,122 @@
+@model List<Pandit.Models.ViewModels.PaymentViewModel>
+@{
+    ViewData["Title"] = "My Payment History";
+}
+
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="fw-bold display-5 mb-2">My Transactions</h1>
+            <p class="text-muted">Review your purchase history and payment statuses</p>
+        </div>
+    </div>
+
+        @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="fas fa-receipt fa-5x text-muted opacity-25"></i>
+            </div>
+            <h3>No transactions found</h3>
+            <p class="text-muted mb-4">You haven't made any purchases yet.</p>
+            <a href="/Product" class="btn btn-dark btn-lg px-5 rounded-pill fw-bold">Start Shopping</a>
+        </div>
+    }
+    else
+    {
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                @foreach (var payment in Model.OrderByDescending(p => p.PaymentDate))
+                {
+                    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden position-relative">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <div class="text-muted small fw-bold text-uppercase ls-1">@payment.PaymentDate.ToString("MMMM dd, yyyy")</div>
+                                    <div class="text-muted small">at @payment.PaymentDate.ToString("hh:mm tt")</div>
+                                    <h4 class="fw-bold mb-0 mt-1">Order #@payment.OrderId</h4>
+                                </div>
+                                <div class="text-end">
+                                    <div class="h4 fw-bold mb-0">@payment.Currency @payment.Amount.ToString("N2")</div>
+                                    @{
+                                        var statusClass = payment.PaymentStatus switch
+                                        {
+                                            "Success" => "text-success",
+                                            "Pending" => "text-warning",
+                                            "Failed" => "text-danger",
+                                            _ => "text-secondary"
+                                        };
+                                        var statusIcon = payment.PaymentStatus switch
+                                        {
+                                            "Success" => "fa-check-circle",
+                                            "Pending" => "fa-clock",
+                                            "Failed" => "fa-times-circle",
+                                            _ => "fa-info-circle"
+                                        };
+                                    }
+                                    <div class="@statusClass fw-bold small">
+                                        <i class="fas @statusIcon me-1"></i> @payment.PaymentStatus
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-3 opacity-10">
+
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-light p-2 rounded-circle" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-credit-card text-muted"></i>
+                                        </div>
+                                        <div>
+                                            <div class="small text-muted">Payment Method</div>
+                                            <div class="fw-bold">@payment.PaymentMethod</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-md-end">
+                                    <div class="d-flex flex-column align-items-md-end gap-2">
+                                        <div>
+                                            <div class="small text-muted">Transaction ID</div>
+                                            <code class="text-primary fw-bold">@payment.TransactionId</code>
+                                        </div>
+                                        <div class="d-flex flex-wrap gap-2 mt-2">
+                                            <a href="/Orders/Details/@payment.OrderId" class="btn btn-sm btn-primary rounded-pill px-3">
+                                                <i class="fas fa-truck me-1"></i> Trace Order
+                                            </a>
+                                            <a href="/Payment/Receipt/@payment.OrderId" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill px-3">
+                                                <i class="fas fa-file-invoice me-1"></i> Get Receipt
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        @if (payment.PaymentStatus == "Success")
+                        {
+                            <div class="position-absolute top-0 end-0 p-2">
+                                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">Verified</span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .ls-1 { letter-spacing: 1px; }
+    .bg-success-subtle { background-color: rgba(25, 135, 84, 0.1); }
+    
+    .animate-pulse {
+        animation: pulse 2s infinite ease-in-out;
+    }
+
+    @@keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,0,0,0.4); }
+        50% { transform: scale(1.02); box-shadow: 0 0 20px 5px rgba(0,0,0,0.1); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,0,0,0.4); }
+    }
+</style>

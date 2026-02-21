@@ -1,0 +1,361 @@
+﻿@model Pandit.Models.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Admin/dashboard.css" asp-append-version="true" />
+}
+
+<div class="dashboard-page">
+    <!-- Premium Header Area -->
+    <!-- Premium Header Area -->
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1 class="d-flex align-items-center gap-3">
+                <span id="greetingText">Dashboard</span> 
+            </h1>
+            <div class="date-range">
+                <i class="far fa-calendar-alt"></i>
+                <span id="currentDateDisplay">@DateTime.Now.ToString("MMMM dd, yyyy")</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn-premium btn-refresh-sync shadow-sm" id="refreshDashboard">
+                <i class="fas fa-sync-alt"></i> Sync
+            </button>
+            <button class="btn-premium btn-export-report">
+                <i class="fas fa-file-export"></i> Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Smart Stat Cards -->
+    <div class="stats-cards">
+        <div class="stat-card card-total-users">
+            <div class="card-icon"><i class="fas fa-users"></i></div>
+            <div class="card-body-content">
+                <span class="card-label">Total Users</span>
+                <h3 class="card-value" id="totalUsers">@Model.TotalUsers</h3>
+                <div class="card-change positive">
+                    <i class="fas fa-user-check"></i> Active
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card card-revenue">
+            <div class="card-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+            <div class="card-body-content">
+                <span class="card-label">Revenue</span>
+                <h3 class="card-value" id="totalRevenue">₹@Model.TotalRevenue.ToString("N0")</h3>
+                <div class="card-change positive">
+                    <i class="fas fa-arrow-trend-up"></i> Sales
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card card-orders">
+            <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="card-body-content">
+                <span class="card-label">Total Orders</span>
+                <h3 class="card-value" id="totalOrders">@Model.TotalOrders</h3>
+                <div class="card-change positive">
+                    <i class="fas fa-box-open"></i> Placed
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card card-conversion">
+            <div class="card-icon"><i class="fas fa-headset"></i></div>
+            <div class="card-body-content">
+                <span class="card-label">Inquiries</span>
+                <h3 class="card-value" id="totalInquiries">@Model.TotalInquiries</h3>
+                <div class="card-change positive">
+                    <i class="fas fa-comments"></i> Support
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Intelligence & Live Status -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-8">
+            <div class="dash-card intelligence-card">
+                <div class="dash-card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="ai-spark-icon pulsate">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="mb-0 fw-bold neon-text">Intelligence Hub</h3>
+                    </div>
+                    <span class="badge bg-soft-primary rounded-pill px-3">Live Analysis</span>
+                </div>
+                <div class="dash-card-body pt-0">
+                    <div class="ai-insight-grid">
+                        <div class="insight-item">
+                            <div class="insight-label">Revenue Prediction</div>
+                            <div class="discovery-bar">
+                                <div class="discovery-progress" style="width: 85%;"></div>
+                            </div>
+                            <div class="insight-value text-success">+18% expected this week</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">User Engagement</div>
+                            <div class="discovery-bar">
+                                <div class="discovery-progress warning" style="width: 42%;"></div>
+                            </div>
+                            <div class="insight-value text-warning">Drop in mobile traffic detected</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Order Fulfillment</div>
+                            <div class="discovery-bar">
+                                <div class="discovery-progress success" style="width: 96%;"></div>
+                            </div>
+                            <div class="insight-value text-primary">Peak efficiency reached</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="dash-card status-monitor">
+                <div class="dash-card-header bg-transparent border-0">
+                    <h3 class="mb-0 fw-bold"><i class="fas fa-server me-2 text-primary"></i> System Vitals</h3>
+                </div>
+                <div class="dash-card-body pt-0">
+                    <ul class="status-list list-unstyled m-0">
+                        <li class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted small fw-bold">API Latency</span>
+                            <span class="fw-bold text-success">24ms <i class="fas fa-circle-check ms-1"></i></span>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted small fw-bold">DB Load</span>
+                            <div class="load-pill">
+                                <div class="load-fill" style="width: 12%;"></div>
+                            </div>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-bold">Live Traffic</span>
+                            <span class="badge bg-primary rounded-pill"><i class="fas fa-users me-1"></i> <span id="liveActiveUsers">12</span> Active</span>
+                        </li>
+                    </ul>
+                    <div class="vitals-footer mt-4 p-3 bg-soft-primary rounded-4">
+                        <p class="small text-primary mb-1 fw-bold"><i class="fas fa-shield-halved me-1"></i> Security Shield</p>
+                        <p class="very-small mb-0 opacity-75">All protocols are functioning within safe parameters.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Analytics Grid -->
+    <div class="dashboard-content-grid">
+        <!-- Revenue Chart -->
+        <div class="dash-card chart-container">
+            <div class="dash-card-header">
+                <h3>Revenue Performance</h3>
+                <select class="form-select form-select-sm w-auto rounded-pill border-0 bg-light" id="chartPeriod">
+                    <option value="7">Weekly</option>
+                    <option value="30" selected>Monthly</option>
+                    <option value="90">Quarterly</option>
+                </select>
+            </div>
+            <div class="dash-card-body">
+                <div class="chart-intelligence-bar mb-3 d-flex gap-2">
+                    <button class="btn btn-xs btn-outline-primary rounded-pill px-2 active" data-chart-type="line">Line</button>
+                    <button class="btn btn-xs btn-outline-primary rounded-pill px-2" data-chart-type="bar">Bar</button>
+                    <span class="ms-auto text-success small fw-bold"><i class="fas fa-bolt"></i> AI Forecast: Stable</span>
+                </div>
+                <div style="height: 320px;">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Feed (Contact Messages) -->
+        <div class="dash-card activity-feed">
+            <div class="dash-card-header">
+                <h3>Recent Inquiries</h3>
+                <a href="/Admin/ContactManagement" class="btn btn-sm btn-light rounded-pill px-3 fw-bold small text-primary">View All</a>
+            </div>
+            <div class="dash-card-body pt-0">
+                <div id="activityList" class="mt-3">
+                    @if (!Model.RecentInquiries.Any())
+                    {
+                        <div class="text-center py-5">
+                            <i class="fas fa-comment-slash text-muted opacity-25" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-2 fw-medium">No recent messages</p>
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var inquiry in Model.RecentInquiries)
+                        {
+                            <div class="activity-item d-flex align-items-center gap-3 mb-3 pb-3 border-bottom last-no-border">
+                                <div class="avatar-circle bg-gradient-primary text-white flex-shrink-0" style="width: 45px; height: 45px; border-radius: 12px; font-size: 1.1rem;">
+                                    @inquiry.Name.Substring(0, 1).ToUpper()
+                                </div>
+                                <div class="activity-info flex-grow-1" style="min-width: 0;">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="mb-0 fw-bold text-truncate text-dark" style="max-width: 140px;" title="@inquiry.Name">@inquiry.Name</h6>
+                                        <small class="text-muted" style="font-size: 0.75rem;">@inquiry.CreatedAt.ToString("MMM dd")</small>
+                                    </div>
+                                    <p class="mb-0 small text-muted text-truncate" style="max-width: 200px;">@inquiry.Subject</p>
+                                </div>
+                                @if(!inquiry.IsRead)
+                                {
+                                    <div class="flex-shrink-0">
+                                        <span class="badge bg-primary rounded-pill p-1" style="width: 8px; height: 8px;"> </span>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Order Insights -->
+        <div class="dash-card recent-orders">
+            <div class="dash-card-header">
+                <h3>Recent Orders</h3>
+                <div class="d-flex gap-2 align-items-center">
+                    <div class="search-mini">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="orderSearch" placeholder="Filter ID/Name...">
+                    </div>
+                    <a href="/Admin/Orders" class="btn btn-sm btn-outline-primary rounded-pill px-3">Review All</a>
+                </div>
+            </div>
+            <div class="dash-card-body p-0">
+                <div class="table-responsive-custom">
+                    <table class="table table-hover align-middle mb-0 orders-table">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Order ID</th>
+                                <th>Customer Profile</th>
+                                <th>Order Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th class="pe-4 text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            @if (!Model.RecentOrders.Any())
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center py-5 text-muted">
+                                        <i class="bi bi-cart-x display-6 mb-2 opacity-25"></i>
+                                        <p class="small mb-0">No recent orders found</p>
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                foreach (var order in Model.RecentOrders)
+                                {
+                                    <tr class="align-middle">
+                                        <td class="ps-4">
+                                            <span class="fw-bold text-primary">#@order.OrderNumber</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <div class="avatar-circle bg-light text-primary fw-bold flex-shrink-0" style="width: 38px; height: 38px; font-size: 0.9rem; border: 1px solid rgba(67, 24, 255, 0.1);">
+                                                    @((order.User?.FullName ?? "User").Substring(0, 1).ToUpper())
+                                                </div>
+                                                <div>
+                                                    <span class="d-block fw-bold text-dark small">@(order.User?.FullName ?? "Unknown User")</span>
+                                                    <span class="text-muted d-block" style="font-size: 0.7rem;">@order.CreatedAt.ToString("hh:mm tt")</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="fw-medium text-muted small">@order.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                        </td>
+                                        <td class="fw-bold text-dark">₹@order.TotalAmount.ToString("N2")</td>
+                                        <td>
+                                            @if(order.OrderStatus == "Delivered")
+                                            {
+                                                <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle rounded-pill px-3">Delivered</span>
+                                            }
+                                            else if(order.OrderStatus == "Cancelled")
+                                            {
+                                                 <span class="badge bg-danger bg-opacity-10 text-danger border border-danger-subtle rounded-pill px-3">Cancelled</span>
+                                            }
+                                            else if(order.OrderStatus == "Processing")
+                                            {
+                                                 <span class="badge bg-info bg-opacity-10 text-info border border-info-subtle rounded-pill px-3">Processing</span>
+                                            }
+                                            else
+                                            {
+                                                 <span class="badge bg-warning bg-opacity-10 text-warning border border-warning-subtle rounded-pill px-3 text-dark">@order.OrderStatus</span>
+                                            }
+                                        </td>
+                                        <td class="pe-4 text-end">
+                                            <a href="/Admin/Orders/Details/@order.Id" class="btn btn-sm btn-light border text-primary shadow-sm rounded-pill px-3" data-bs-toggle="tooltip" title="View Order">
+                                                <i class="fas fa-eye me-1"></i> Details
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Notes Widget -->
+        <div class="dash-card quick-notes">
+            <div class="dash-card-header bg-white border-0 pb-0 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="activity-icon-box" style="width: 32px; height: 32px; background: #ebf8ff; color: #6ad2ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1rem; margin:0;" class="fw-bold">Notes</h3>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-danger btn-xs rounded-pill" id="clearNotes" style="font-size: 0.7rem;">
+                    Clear
+                </button>
+            </div>
+            <div class="dash-card-body pt-3">
+                <div class="input-group mb-3 border rounded-3 overflow-hidden">
+                    <input type="text" class="form-control border-0 bg-white shadow-none ps-3" id="noteInput" placeholder="New task..." style="font-size: 0.9rem;">
+                    <button class="btn btn-primary px-3" id="addNoteBtn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                
+                <div class="notes-wrapper" style="max-height: 320px; overflow-y: auto;">
+                    <ul class="list-group list-group-flush" id="notesList"></ul>
+                    <div id="notesEmptyState" class="text-center py-4 d-none">
+                        <small class="text-muted opacity-75">No pending tasks</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Details Modal -->
+<div class="modal fade" id="cardDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="modalTitle">Analytics Breakdown</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content via JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/Admin/dashboard.js"></script>
+}

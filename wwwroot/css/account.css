@@ -1,0 +1,259 @@
+﻿/* Custom Animations */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+
+
+/* =====================
+   PREMIUM AUTH PAGE
+===================== */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 20px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-card.register-wide {
+    max-width: 1000px;
+    padding: 50px;
+}
+
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: #1a202c;
+    position: relative;
+    padding-bottom: 12px;
+    font-size: 1.25rem;
+    margin-bottom: 30px !important;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--primary-gradient, linear-gradient(135deg, #667eea 0%, #764ba2 100%));
+    border-radius: 10px;
+}
+
+.auth-header h2 {
+    font-size: 1.8rem;
+    color: #1a202c;
+    margin-bottom: 8px;
+}
+
+/* Registration Page Specifics */
+.register-wide .auth-body {
+    padding-top: 20px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #1a202c;
+    margin-bottom: 25px !important;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+}
+
+.section-title i {
+    color: #6366f1;
+    font-size: 1.4rem;
+}
+
+/* Floating labels refined */
+.form-floating>.form-control {
+    border: 2px solid #f1f5f9;
+    background-color: #f8fafc;
+    border-radius: 14px;
+    height: 60px;
+}
+
+.form-floating>label {
+    padding-left: 15px;
+}
+
+.form-floating>.form-control:focus {
+    background-color: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.1);
+}
+
+.auth-header {
+    margin-bottom: 45px;
+}
+
+.auth-header h2 {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+.auth-header p {
+    max-width: 500px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: #718096;
+}
+
+/* Phone Group Refined */
+.phone-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.country-select select {
+    min-width: 100px;
+    height: 56px;
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    font-weight: 500;
+}
+
+.phone-number input {
+    height: 56px;
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+}
+
+/* Password Strength container */
+.password-strength-container {
+    padding: 0 4px;
+}
+
+.password-strength {
+    height: 4px;
+    background: #edf2f7;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.strength-meter {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.strength-meter.weak {
+    width: 25%;
+    background: #f56565;
+}
+
+.strength-meter.medium {
+    width: 50%;
+    background: #ed8936;
+}
+
+.strength-meter.strong {
+    width: 75%;
+    background: #48bb78;
+}
+
+.strength-meter.very-strong {
+    width: 100%;
+    background: #38a169;
+}
+
+/* Button Animation */
+.animate-arrow {
+    transition: transform 0.3s ease;
+}
+
+#registerBtn:hover .animate-arrow {
+    transform: translateX(5px);
+}
+
+/* Responsive Fixes */
+@media (max-width: 991px) {
+    .register-wide {
+        max-width: 100%;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .auth-page {
+        padding: 10px;
+    }
+
+    .auth-card {
+        padding: 25px 15px;
+        border-radius: 15px;
+    }
+
+    .auth-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        margin-bottom: 20px !important;
+    }
+
+    .form-floating>.form-control {
+        height: 55px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .phone-input-group {
+        flex-direction: column;
+    }
+
+    .country-select select {
+        width: 100%;
+    }
+}

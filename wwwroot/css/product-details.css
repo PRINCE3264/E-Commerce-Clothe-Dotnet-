@@ -1,0 +1,513 @@
+﻿/* ==========================================================================
+   PRO STUDIO DESIGN SYSTEM - PROFESSIONAL PRODUCT UI
+   ========================================================================== */
+
+:root {
+
+    --pro-primary: #ff6b6b;
+    --pro-secondary: #4ecdc4;
+    /* --pro-primary: #ff6b6b; */
+    --pro-dark: #121212;
+    --pro-light: #f8f9fa;
+    --pro-border: #eeeeee;
+    --pro-text-main: #333333;
+    --pro-text-secondary: #777777;
+    --pro-radius: 20px;
+    --pro-shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.04);
+    --pro-shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.1);
+    --pro-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --pro-transition: all 0.5s var(--pro-ease);
+}
+
+.pro-shop-wrapper {
+    font-family: 'Outfit', sans-serif;
+    color: var(--pro-text-main);
+    background: #ffffff;
+    padding-bottom: 6rem;
+}
+
+/* ================= BREADCRUMBS ================= */
+.pro-nav {
+    padding: 2.5rem 0;
+}
+
+.breadcrumb-pro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.breadcrumb-pro a {
+    color: var(--pro-text-secondary);
+    text-decoration: none;
+    transition: var(--pro-transition);
+}
+
+.breadcrumb-pro a:hover {
+    color: var(--pro-primary);
+}
+
+.breadcrumb-pro .sep {
+    color: #cccccc;
+    font-weight: 300;
+}
+
+.breadcrumb-pro .active {
+    color: var(--pro-primary);
+}
+
+/* ================= GALLERY (VERTICAL STUDIO) ================= */
+.pro-gallery-grid {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+}
+
+.pro-thumbnails-col {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 600px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.pro-thumbnails-col::-webkit-scrollbar {
+    display: none;
+}
+
+.pro-thumb-container {
+    width: 100px;
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--pro-light);
+    border: 2px solid transparent;
+    transition: var(--pro-transition);
+}
+
+.pro-thumb-container.active {
+    border-color: var(--pro-primary);
+    transform: scale(0.95);
+}
+
+.pro-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Fill the thumbnail space */
+}
+
+.pro-main-stage {
+    position: relative;
+    background: var(--pro-light);
+    border-radius: var(--pro-radius);
+    height: 700px;
+    /* Increased height */
+    display: block;
+    /* Changed from flex to block for full spatial use */
+    overflow: hidden;
+    box-shadow: var(--pro-shadow-soft);
+}
+
+.stage-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Changed from contain to cover */
+    transition: transform 1.2s var(--pro-ease);
+}
+
+.pro-main-stage:hover .stage-img {
+    transform: scale(1.05);
+}
+
+.pro-badge-top {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    background: var(--pro-primary);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ================= DETAILS & ACTIONS ================= */
+.pro-details-sticky {
+    position: sticky;
+    top: 100px;
+}
+
+.pro-cat-label {
+    font-size: 0.8rem;
+    color: var(--pro-secondary);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.pro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #333;
+    line-height: 1.1;
+    margin-top: 5px;
+}
+
+.pro-price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+}
+
+.price-current {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--pro-primary);
+    letter-spacing: -0.5px;
+}
+
+.price-old {
+    font-size: 1.1rem;
+    color: #999;
+    text-decoration: line-through;
+    margin-bottom: 5px;
+}
+
+.price-save {
+    background: #fff0f0;
+    color: #ff4757;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid #ffebeb;
+}
+
+.pro-desc {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--pro-text-secondary);
+}
+
+.pro-selection-card {
+    background: #fff;
+    border: 1px solid var(--pro-border);
+    box-shadow: var(--pro-shadow-soft);
+}
+
+.option-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.5px;
+    color: var(--pro-text-secondary);
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* Selection Containers - Harmonized Format */
+.pro-color-grid,
+.pro-size-grid {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.pro-color-item,
+.pro-size-item {
+    min-width: 36px;
+    height: 28px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #ffffff;
+    color: #444;
+}
+
+.pro-color-item:hover,
+.pro-size-item:hover {
+    border-color: #ff3b3b;
+    color: #ff3b3b;
+}
+
+.pro-color-item.active,
+.pro-size-item.active {
+    background: #ff3b3b;
+    color: #fff;
+    border-color: #ff3b3b;
+    box-shadow: 0 3px 8px rgba(255, 59, 59, 0.2);
+}
+
+.pro-color-item.disabled,
+.pro-size-item.disabled {
+    opacity: 0.2;
+    pointer-events: none;
+    background: #fcfcfc;
+}
+
+/* Qty & ATC */
+.pro-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.pro-qty-group {
+    display: flex;
+    background: var(--pro-light);
+    padding: 5px;
+    border-radius: 12px;
+}
+
+.qty-btn {
+    width: 45px;
+    height: 45px;
+    border: none;
+    background: transparent;
+    color: var(--pro-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: var(--pro-transition);
+}
+
+.qty-btn:hover {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--pro-shadow-soft);
+}
+
+.pro-qty-input {
+    width: 40px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-weight: 800;
+}
+
+.pro-btn-primary {
+    background: var(--pro-primary);
+    color: #fff;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 20px 40px;
+    transition: var(--pro-transition);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pro-btn-primary:hover {
+    background: #ff4757;
+    /* Deeper coral */
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 107, 107, 0.35);
+    color: #fff;
+}
+
+.pro-btn-outline-heart {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 1px solid var(--pro-border);
+    background: #fff;
+    color: var(--pro-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    transition: var(--pro-transition);
+    cursor: pointer;
+    box-shadow: var(--pro-shadow-soft);
+}
+
+.pro-btn-outline-heart:hover {
+    background: #fff0f0;
+    border-color: var(--pro-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.15);
+}
+
+.pro-btn-outline-heart i.fas {
+    color: var(--pro-primary);
+}
+
+/* ================= TABS & REVIEWS ================= */
+.pro-tabs {
+    border-bottom: 2px solid var(--pro-border);
+    gap: 30px;
+}
+
+.pro-tabs .nav-link {
+    border: none;
+    color: var(--pro-text-secondary);
+    font-weight: 700;
+    padding: 15px 0;
+    font-size: 1.1rem;
+    background: transparent;
+    position: relative;
+    transition: var(--pro-transition);
+}
+
+.pro-tabs .nav-link.active {
+    color: var(--pro-primary);
+}
+
+.pro-tabs .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--pro-primary);
+}
+
+.review-card {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: var(--pro-radius);
+    border: 1px solid var(--pro-border);
+    margin-bottom: 20px;
+    transition: var(--pro-transition);
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--pro-shadow-hover);
+}
+
+.pro-input {
+    background: var(--pro-light);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 15px;
+    transition: var(--pro-transition);
+}
+
+.pro-input:focus {
+    background: #fff;
+    border-color: var(--pro-primary);
+    box-shadow: none;
+}
+
+.pro-btn-black {
+    background: var(--pro-primary);
+    color: #fff;
+    border-radius: 50px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.slide-in-left {
+    opacity: 0;
+    animation: slideInLeft 1s var(--pro-ease) forwards;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-right {
+    opacity: 0;
+    animation: slideInRight 1s var(--pro-ease) forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.shake-element {
+    animation: shake 0.4s ease-in-out;
+    border: 1px solid var(--pro-primary) !important;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 991px) {
+    .pro-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pro-thumbnails-col {
+        order: 2;
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .pro-title {
+        font-size: 2.5rem;
+    }
+}

@@ -1,0 +1,134 @@
+﻿@section Styles {
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" />
+    <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+}
+
+<div class="pro-cart-wrapper mt-4 mb-5 pb-5">
+    <div class="container-xl">
+        
+      
+        <header class="pro-cart-header mb-5">
+            <h1 class="pro-cart-title">Your Cart</h1>
+            <p class="pro-cart-subtitle">Review your curated selection before checkout</p>
+        </header>
+
+      
+      
+
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <!-- Elite Fashion Table -->
+                <div class="pro-cart-table-card shadow-sm border-0 mb-4">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0" id="cartTable">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4 py-3">Selection</th>
+                                    <th class="py-3">Price</th>
+                                    <th class="py-3">Quantity</th>
+                                    <th class="text-end pe-4 py-3">Total</th>
+                                    <th class="text-center py-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartItemsContainer">
+                                <!-- JS items injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <button class="btn pro-btn-outline" onclick="window.location.href='/Product'">
+                        <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+                    </button>
+                    <button class="btn btn-link text-muted text-decoration-none small fw-bold" onclick="clearCart()">
+                        <i class="fas fa-trash-alt me-1"></i> Clear Selection
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <!-- Summary Card -->
+                <div class="pro-cart-summary-card shadow-lg p-4 rounded-4 sticky-top" style="top: 100px; z-index: 10;">
+                    <h3 class="summary-title mb-4">Order Summary</h3>
+                    
+                    <div class="summary-details border-bottom pb-4 mb-4">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Subtotal</span>
+                            <span class="fw-bold" id="summarySubtotal">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Delivery</span>
+                            <span class="text-success fw-bold" id="summaryShipping">COMPLIMENTARY</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Taxes</span>
+                            <span class="fw-bold">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <span class="total-label d-block text-uppercase">Total Amount</span>
+                            <span class="total-value-small fs-2 fw-black" id="summaryTotal">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- <div class="promo-code-box mb-4">
+                        <div class="input-group">
+                            <input type="text" class="form-control border-end-0 py-2 ps-3" placeholder="Promo Code" style="border-radius: 12px 0 0 12px;">
+                            <button class="btn btn-dark border-start-0 px-3" style="border-radius: 0 12px 12px 0;">Apply</button>
+                        </div>
+                    </div> -->
+
+                    <button id="btnCheckout" class="pro-btn-checkout w-100 py-3">
+                        <span>Checkout Securely</span>
+                        <i class="fas fa-lock ms-2"></i>
+                    </button>
+
+                    <div class="trust-badges mt-4 pt-3 border-top text-center">
+                        <p class="text-muted small mb-3">Guaranteed Safe Checkout</p>
+                        <div class="d-flex justify-content-center gap-3 opacity-50">
+                            <i class="fab fa-cc-visa fs-3"></i>
+                            <i class="fab fa-cc-mastercard fs-3"></i>
+                            <i class="fab fa-cc-paypal fs-3"></i>
+                            <i class="fab fa-cc-apple-pay fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Designer Welcome Modal (Boutique Tier) -->
+        <div id="boutiqueWelcomeModal" class="boutique-modal-overlay d-none">
+            <div class="boutique-modal-card">
+                <div class="modal-card-media">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop" class="modal-bg-img" alt="Boutique Fashion">
+                    <div class="media-overlay"></div>
+                    <button class="close-boutique" onclick="closeBoutiqueModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-card-content text-center">
+                    <span class="designer-label">Studio Exclusive</span>
+                    <h2 class="boutique-title">Welcome to the Collection</h2>
+                    <p class="boutique-msg">Our latest tailored selections are now curated for your boutique bag. Enjoy complimentary delivery on your first acquisition of the season.</p>
+                    <div class="modal-action-box">
+                        <button class="pro-btn-checkout w-100" onclick="closeBoutiqueModal()">
+                            Explore Selections
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .grayscale-hover i { filter: grayscale(1); transition: 0.3s; }
+    .grayscale-hover i:hover { filter: grayscale(0); transform: scale(1.2); }
+</style>
+
+@section Scripts {
+    <script src="~/js/cart.js"></script>
+}

@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - E-Commerce</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @* <link rel="stylesheet" href="~/ClothShop.styles.css" asp-append-version="true" /> *@
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Add Auth CSS directly -->
+    <style>
+        /* Quick fix for logout button styling */
+        .logout-btn {
+            cursor: pointer;
+        }
+
+            .logout-btn:hover {
+                background-color: rgba(220, 53, 69, 0.1) !important;
+            }
+    </style>
+
+    <!-- Cart Popup CSS -->
+    <link rel="stylesheet" href="~/css/cart-popup.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="main-header">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+
+                <!-- LOGO & SIDEBAR TRIGGER -->
+                <div class="d-flex align-items-center">
+                    <button class="pro-sidebar-toggle-btn me-3" onclick="toggleSidebar()" title="Menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                        <span class="brand-text">Pandit <span class="brand-highlight">Fashion</span></span>
+                    </a>
+                </div>
+
+
+                
+
+
+                <!-- MOBILE TOGGLE -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- MENU -->
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <!-- <i class="fas fa-home"></i>-->Home 
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="About" asp-action="Index">
+                                 About
+                            </a>
+                        </li>
+
+                        <!-- PRODUCT DROPDOWN -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               id="productDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                 Products
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="productDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Product" asp-action="Men">
+                                        Men's Collection
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Product" asp-action="Women">
+                                        Women's Collection
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Product" asp-action="Kids">
+                                        Kid's Collection
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item fw-bold" asp-controller="Product" asp-action="Index">
+                                        All Products
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Contact" asp-action="Index">
+                                Contact 
+                            </a>
+                        </li>
+
+                         <li class="nav-item">
+                            <a class="nav-link" asp-controller="Blog" asp-action="Index">
+                                Blog
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- RIGHT ACTIONS -->
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="search-box">
+                            <input type="text" placeholder="Search products...">
+                            <button class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+
+                      
+                      
+
+                      
+                       
+                        <div class="ms-auto d-flex align-items-center gap-3">
+
+                            <!-- 🔥 STUDIO BAG ICON -->
+                            <a asp-controller="Cart"
+                               asp-action="Index"
+                               class="pro-navbar-icon position-relative text-decoration-none"
+                               title="View Bag">
+                                <!-- <i class="fas fa-shopping-bag"></i> -->
+                               <!-- <i class="fas fa-shopping-cart"></i> -->
+                                <i class="fas fa-shopping-cart cart-icon"></i>
+
+                                <span class="cart-count badge rounded-pill bg-danger position-absolute">
+                                    0
+                                </span>
+                            </a>
+
+                        </div>
+                        @* <a class="nav-link" asp-controller="Checkout" asp-action="Index" title=" Proceed to Checkout ">
+                           
+                        </a>  *@
+
+
+                        <!-- PREMIUM SIDEBAR TRIGGER -->
+                        <div class="auth-section">
+                            <!-- When user is NOT logged in -->
+                            <div class="logged-out">
+                                <a class="btn btn-outline-dark btn-sm rounded-pill px-4 fw-bold" asp-controller="Account" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt me-1"></i> Login
+                                </a>
+                            </div>
+
+                            <!-- When user IS logged in -->
+                            <div class="logged-in" style="display: none;">
+                                <button class="pro-sidebar-trigger fw-bold" onclick="toggleSidebar()">
+                                    <div class="user-avatar-mini me-2" id="navAvatarContainer">
+                                        <img id="navAvatar" src="" style="display:none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" />
+                                        <div id="navInitials" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">?</div>
+                                    </div>
+                                    <span class="user-name d-none d-md-inline" id="navUserName">User</span>
+                                    <i class="fas fa-chevron-right ms-2 opacity-50 small"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- PROMO BAR -->
+        <div class="promo-banner text-center">
+            🎉 Summer Sale – Up to 50% Off | Free Shipping 🎉
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="container main-content mt-4">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="modern-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-widget">
+                            <div class="footer-logo mb-3">
+                                <i class="fas fa-shirt"></i>
+                                <span class="brand-text">Pandit<span class="brand-highlight">Fashion</span></span>
+                            </div>
+                            <p>Your one-stop destination for premium fashion. Quality meets style in every stitch.</p>
+                            <div class="social-icons mt-3">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-widget">
+                            <h5>Quick Links</h5>
+                            <ul class="footer-links">
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>About Us</a></li>
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Shop</a></li>
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>New Arrivals</a></li>
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Best Sellers</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-widget">
+                            <h5>Customer Service</h5>
+                            <ul class="footer-links">
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Contact Us</a></li>
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>FAQ</a></li>
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Shipping Policy</a></li>
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Return & Exchange</a></li>
+                                <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-widget">
+                            <h5>Newsletter</h5>
+                            <p>Subscribe to get updates on new arrivals and special offers.</p>
+                            <div class="newsletter-forms">
+                                <input type="email" class="form-control" placeholder="Enter your email">
+                                <button class="btn btn-primary mt-2">Subscribe</button>
+                            </div>
+                            <div class="payment-methods mt-2">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-amex"></i>
+                                <i class="fab fa-cc-paypal"></i>
+                                <i class="fab fa-apple-pay"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom text-center py-3">
+            <div class="container">
+                <p>&copy; 2026 Pandit Fashion. All rights reserved. | Designed By PRINCE VIDYARTHI <i class="fas fa-heart text-danger"></i></p>
+            </div>
+        </div>
+
+
+
+
+
+    <!-- ================= PREMIUM SIDEBAR ================= -->
+    <div class="pro-sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="pro-sidebar" id="premiumSidebar">
+        <div class="sidebar-header">
+            <div class="user-profile-section">
+                <div class="user-avatar-large" id="sidebarAvatarContainer">
+                    <img id="sidebarAvatar" src="" style="display:none; width: 100%; height: 100%; object-fit: cover;" />
+                    <div id="sidebarInitials">?</div>
+                </div>
+                <div class="user-info">
+                    <h5 class="user-name-full mb-0" id="sidebarUserName">My Account</h5>
+                    <div id="sidebarEmail" class="user-email-text mb-1"></div>
+                    <p class="user-status"><i class="fas fa-crown me-1" style="font-size: 0.6rem;"></i> Premium Member</p>
+                </div>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-body">
+            <div class="sidebar-group">
+                <h6 class="group-title">Personal Selection</h6>
+                <a class="sidebar-link" asp-controller="Profile" asp-action="Index">
+                    <div class="link-icon"><i class="fas fa-user-edit"></i></div>
+                    <div class="link-text">My Profile</div>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <a class="sidebar-link" asp-controller="Wishlist" asp-action="Index">
+                    <div class="link-icon"><i class="fas fa-heart"></i></div>
+                    <div class="link-text">My Wishlist</div>
+                    <div class="link-badge">New</div>
+                </a>
+            </div>
+
+            <div class="sidebar-group">
+                <h6 class="group-title">Shopping Activity</h6>
+                <a class="sidebar-link" asp-controller="Orders" asp-action="Index">
+                    <div class="link-icon"><i class="fas fa-box-open"></i></div>
+                    <div class="link-text">My Orders</div>
+                </a>
+                <a class="sidebar-link" asp-controller="Checkout" asp-action="Index">
+                    <div class="link-icon"><i class="fas fa-credit-card"></i></div>
+                    <div class="link-text">Checkout</div>
+                </a>
+                <a class="sidebar-link" asp-controller="Payment" asp-action="History">
+                    <div class="link-icon"><i class="fas fa-wallet"></i></div>
+                    <div class="link-text">Payment Details</div>
+                </a>
+            </div>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="sidebar-group">
+                    <h6 class="group-title">Management</h6>
+                    <a class="sidebar-link" href="/Admin/Dashboard">
+                        <div class="link-icon" style="background: rgba(13, 110, 253, 0.1); color: #0d6efd;"><i class="fas fa-user-shield"></i></div>
+                        <div class="link-text">Admin Dashboard</div>
+                    </a>
+                </div>
+            }
+
+            <div class="sidebar-group">
+                <h6 class="group-title">Curated Collections</h6>
+                <a class="sidebar-link" asp-controller="Product" asp-action="Index" asp-route-filter="bestsellers">
+                    <div class="link-icon" style="background: rgba(255, 107, 107, 0.1); color: #ff6b6b;"><i class="fas fa-fire"></i></div>
+                    <div class="link-text">Best Sellers</div>
+                    <div class="link-badge" style="background: #ff6b6b;">HOT</div>
+                </a>
+                <a class="sidebar-link" asp-controller="Product" asp-action="Index" asp-route-filter="newarrivals">
+                    <div class="link-icon" style="background: rgba(13, 110, 253, 0.1); color: #0d6efd;"><i class="fas fa-star"></i></div>
+                    <div class="link-text">New Arrivals</div>
+                </a>
+
+
+
+            </div>
+
+            <div class="sidebar-group">
+                <h6 class="group-title">Preferences</h6>
+                <a class="sidebar-link" href="#">
+                    <div class="link-icon"><i class="fas fa-sliders-h"></i></div>
+                    <div class="link-text">Settings</div>
+                </a>
+                <a class="sidebar-link" href="#">
+                    <div class="link-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="link-text">Privacy Policy</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="sidebar-logout-btn" onclick="auth.logout()">
+                <i class="fas fa-power-off me-2"></i> SIGN OUT
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/account.js" asp-append-version="true"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Cart Functionality -->
+    <script src="~/js/Add-To-Cart.js" asp-append-version="true"></script>
+
+    <!-- Cart Popup JS -->
+    <script src="~/js/cart-popup.js" asp-append-version="true"></script>
+    <script src="~/js/cart-count.js" asp-append-version="true"></script>
+    <script src="~/js/Profile.js"></script>
+    @* <script src="~/js/auth.js" asp-append-version="true"></script> *@
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('premiumSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            if(sidebar.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+
+    @RenderSection("Scripts", required: false)
+    <script>
+        updateCartCount();
+    </script>
+</body>
+</html>
+
+
+
+
+
+

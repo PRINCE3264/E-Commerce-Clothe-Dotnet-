@@ -1,0 +1,1032 @@
+﻿@* @{
+    ViewData["Title"] = "Product Details";
+    Layout = "~/Views/Admin/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/AdetailsProduct.css" asp-append-version="true" />
+}
+
+<div class="product-details-page">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-left">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-secondary" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <div>
+                    <h1><i class="fas fa-eye"></i> Product Details</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/Admin/Products">Products</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Floral Anarkali Kurta</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-outline-secondary" id="printBtn">
+                <i class="fas fa-print"></i> Print
+            </button>
+            <button class="btn btn-danger" id="deleteBtn">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+            <a href="/Admin/Products/Edit/1" class="btn btn-primary">
+                <i class="fas fa-edit"></i> Edit Product
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="details-content">
+        <div class="row">
+            <!-- Left Column - Product Info -->
+            <div class="col-lg-8">
+                <!-- Product Overview Card -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="product-image-main">
+                                    <img src="https://picsum.photos/400/500?random=1"
+                                         class="img-fluid rounded" alt="Product Image" id="mainImage">
+                                    <span class="badge bg-primary">Main Image</span>
+                                </div>
+                                <div class="product-thumbnails mt-3">
+                                    <div class="row g-2">
+                                        <div class="col-3">
+                                            <img src="https://picsum.photos/100/100?random=1"
+                                                 class="img-thumbnail active"
+                                                 onclick="changeMainImage(this.src)">
+                                        </div>
+                                        <div class="col-3">
+                                            <img src="https://picsum.photos/100/100?random=2"
+                                                 class="img-thumbnail"
+                                                 onclick="changeMainImage(this.src)">
+                                        </div>
+                                        <div class="col-3">
+                                            <img src="https://picsum.photos/100/100?random=3"
+                                                 class="img-thumbnail"
+                                                 onclick="changeMainImage(this.src)">
+                                        </div>
+                                        <div class="col-3">
+                                            <img src="https://picsum.photos/100/100?random=4"
+                                                 class="img-thumbnail"
+                                                 onclick="changeMainImage(this.src)">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="product-info">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <h2 class="product-title">Floral Anarkali Kurta</h2>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+
+                                    <div class="product-meta mb-4">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="meta-item">
+                                                    <i class="fas fa-hashtag"></i>
+                                                    <span>SKU: <strong>PROD-001</strong></span>
+                                                </div>
+                                                <div class="meta-item">
+                                                    <i class="fas fa-tag"></i>
+                                                    <span>Category: <strong>Kurtas</strong></span>
+                                                </div>
+                                                <div class="meta-item">
+                                                    <i class="fas fa-copyright"></i>
+                                                    <span>Brand: <strong>Ethnic Wear</strong></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="meta-item">
+                                                    <i class="fas fa-store"></i>
+                                                    <span>Vendor: <strong>Ethnic Fashion House</strong></span>
+                                                </div>
+                                                <div class="meta-item">
+                                                    <i class="fas fa-calendar"></i>
+                                                    <span>Added: <strong>Jan 15, 2024</strong></span>
+                                                </div>
+                                                <div class="meta-item">
+                                                    <i class="fas fa-weight"></i>
+                                                    <span>Weight: <strong>0.5 kg</strong></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="price-section mb-4">
+                                        <div class="current-price">$2,499.00</div>
+                                        <div class="original-price">$2,999.00</div>
+                                        <div class="discount-badge">Save $500 (17%)</div>
+                                        <div class="cost-price">Cost: $1,500.00</div>
+                                    </div>
+
+                                    <div class="stock-section mb-4">
+                                        <div class="stock-status">
+                                            <span class="stock-label">Stock Status:</span>
+                                            <span class="badge bg-success">In Stock</span>
+                                        </div>
+                                        <div class="stock-quantity">
+                                            <span class="quantity-label">Quantity:</span>
+                                            <span class="quantity-value">45 units</span>
+                                        </div>
+                                        <div class="low-stock-warning">
+                                            <i class="fas fa-exclamation-triangle text-warning"></i>
+                                            Low stock threshold: 10 units
+                                        </div>
+                                    </div>
+
+                                    <div class="tags-section mb-4">
+                                        <h6>Tags:</h6>
+                                        <div class="tags-container">
+                                            <span class="tag">kurta</span>
+                                            <span class="tag">ethnic</span>
+                                            <span class="tag">wedding</span>
+                                            <span class="tag">festive</span>
+                                            <span class="tag">floral</span>
+                                            <span class="tag">anarkali</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="description-section">
+                                        <h6>Description:</h6>
+                                        <p class="product-description">
+                                            Elegant cotton silk kurta with gold foil print and flared hem.
+                                            Perfect for festive occasions and weddings. Made from premium
+                                            quality fabric with intricate embroidery details. The kurta
+                                            features a comfortable fit with beautiful floral patterns that
+                                            make it perfect for traditional events.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs Section -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <ul class="nav nav-tabs card-header-tabs" id="detailsTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="variants-tab" data-bs-toggle="tab"
+                                        data-bs-target="#variants" type="button" role="tab">
+                                    <i class="fas fa-list"></i> Variants
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="inventory-tab" data-bs-toggle="tab"
+                                        data-bs-target="#inventory" type="button" role="tab">
+                                    <i class="fas fa-box"></i> Inventory
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="sales-tab" data-bs-toggle="tab"
+                                        data-bs-target="#sales" type="button" role="tab">
+                                    <i class="fas fa-chart-line"></i> Sales Analytics
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="seo-tab" data-bs-toggle="tab"
+                                        data-bs-target="#seo" type="button" role="tab">
+                                    <i class="fas fa-search"></i> SEO
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content" id="detailsTabContent">
+                            <!-- Variants Tab -->
+                            <div class="tab-pane fade show active" id="variants" role="tabpanel">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Variant</th>
+                                                <th>SKU</th>
+                                                <th>Price</th>
+                                                <th>Cost</th>
+                                                <th>Stock</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="variant-info">
+                                                        <strong>Size: M | Color: Red</strong>
+                                                    </div>
+                                                </td>
+                                                <td>PROD-001-RED-M</td>
+                                                <td>$2,499.00</td>
+                                                <td>$1,500.00</td>
+                                                <td>
+                                                    <span class="badge bg-success">15 units</span>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-success">Active</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="variant-info">
+                                                        <strong>Size: L | Color: Red</strong>
+                                                    </div>
+                                                </td>
+                                                <td>PROD-001-RED-L</td>
+                                                <td>$2,599.00</td>
+                                                <td>$1,550.00</td>
+                                                <td>
+                                                    <span class="badge bg-success">20 units</span>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-success">Active</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="variant-info">
+                                                        <strong>Size: M | Color: Blue</strong>
+                                                    </div>
+                                                </td>
+                                                <td>PROD-001-BLUE-M</td>
+                                                <td>$2,499.00</td>
+                                                <td>$1,500.00</td>
+                                                <td>
+                                                    <span class="badge bg-warning">10 units</span>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-success">Active</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Inventory Tab -->
+                            <div class="tab-pane fade" id="inventory" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="inventory-card">
+                                            <h6>Stock History</h6>
+                                            <div class="inventory-history">
+                                                <div class="history-item">
+                                                    <div class="history-date">Today</div>
+                                                    <div class="history-action">Stock Adjusted</div>
+                                                    <div class="history-qty">+5 units</div>
+                                                </div>
+                                                <div class="history-item">
+                                                    <div class="history-date">Jan 20, 2024</div>
+                                                    <div class="history-action">Order Fulfilled</div>
+                                                    <div class="history-qty">-2 units</div>
+                                                </div>
+                                                <div class="history-item">
+                                                    <div class="history-date">Jan 18, 2024</div>
+                                                    <div class="history-action">Order Fulfilled</div>
+                                                    <div class="history-qty">-3 units</div>
+                                                </div>
+                                                <div class="history-item">
+                                                    <div class="history-date">Jan 15, 2024</div>
+                                                    <div class="history-action">Initial Stock</div>
+                                                    <div class="history-qty">+50 units</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="inventory-card">
+                                            <h6>Stock Distribution</h6>
+                                            <div class="stock-distribution">
+                                                <div class="distribution-item">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Red - M</span>
+                                                        <span>15 units</span>
+                                                    </div>
+                                                    <div class="progress" style="height: 10px;">
+                                                        <div class="progress-bar bg-danger" style="width: 33%"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="distribution-item">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Red - L</span>
+                                                        <span>20 units</span>
+                                                    </div>
+                                                    <div class="progress" style="height: 10px;">
+                                                        <div class="progress-bar bg-danger" style="width: 44%"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="distribution-item">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Blue - M</span>
+                                                        <span>10 units</span>
+                                                    </div>
+                                                    <div class="progress" style="height: 10px;">
+                                                        <div class="progress-bar bg-primary" style="width: 22%"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sales Tab -->
+                            <div class="tab-pane fade" id="sales" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="sales-card">
+                                            <h6>Sales Overview</h6>
+                                            <div class="sales-stats">
+                                                <div class="stat-item">
+                                                    <span class="stat-label">Total Sold:</span>
+                                                    <span class="stat-value">125 units</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="stat-label">Revenue:</span>
+                                                    <span class="stat-value">$312,375</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="stat-label">Avg. Order Value:</span>
+                                                    <span class="stat-value">$2,499</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="stat-label">Profit Margin:</span>
+                                                    <span class="stat-value">40%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="sales-card">
+                                            <h6>Recent Orders</h6>
+                                            <div class="recent-orders">
+                                                <div class="order-item">
+                                                    <div class="order-id">ORD-001234</div>
+                                                    <div class="order-date">Today, 10:30 AM</div>
+                                                    <div class="order-qty">1 unit</div>
+                                                </div>
+                                                <div class="order-item">
+                                                    <div class="order-id">ORD-001233</div>
+                                                    <div class="order-date">Yesterday, 3:45 PM</div>
+                                                    <div class="order-qty">2 units</div>
+                                                </div>
+                                                <div class="order-item">
+                                                    <div class="order-id">ORD-001232</div>
+                                                    <div class="order-date">Jan 20, 11:20 AM</div>
+                                                    <div class="order-qty">1 unit</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <h6>Sales Trend (Last 30 Days)</h6>
+                                    <div class="sales-chart-placeholder">
+                                        <div class="chart-header">
+                                            <div class="chart-bars">
+                                                <div class="bar" style="height: 40%;"></div>
+                                                <div class="bar" style="height: 60%;"></div>
+                                                <div class="bar" style="height: 80%;"></div>
+                                                <div class="bar" style="height: 70%;"></div>
+                                                <div class="bar" style="height: 50%;"></div>
+                                                <div class="bar" style="height: 90%;"></div>
+                                                <div class="bar" style="height: 75%;"></div>
+                                            </div>
+                                            <div class="chart-dates">
+                                                <span>Jan 15</span>
+                                                <span>Jan 22</span>
+                                                <span>Today</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SEO Tab -->
+                            <div class="tab-pane fade" id="seo" role="tabpanel">
+                                <div class="seo-info">
+                                    <div class="mb-4">
+                                        <h6>SEO Title</h6>
+                                        <p class="seo-preview">Floral Anarkali Kurta - Ethnic Wear Collection</p>
+                                        <small class="text-muted">65 characters (Recommended: 50-60)</small>
+                                    </div>
+                                    <div class="mb-4">
+                                        <h6>SEO Description</h6>
+                                        <p class="seo-preview">
+                                            Elegant floral Anarkali kurta made from premium cotton silk.
+                                            Perfect for weddings and festive occasions. Shop now for best price.
+                                        </p>
+                                        <small class="text-muted">150 characters (Recommended: 150-160)</small>
+                                    </div>
+                                    <div class="mb-4">
+                                        <h6>Keywords</h6>
+                                        <div class="keywords-container">
+                                            <span class="keyword">floral kurta</span>
+                                            <span class="keyword">anarkali</span>
+                                            <span class="keyword">ethnic wear</span>
+                                            <span class="keyword">wedding dress</span>
+                                            <span class="keyword">festive wear</span>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <h6>SEO URL</h6>
+                                        <p class="seo-url">https://clothshop.com/products/floral-anarkali-kurta-ethnic</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Sidebar -->
+            <div class="col-lg-4">
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-bolt"></i> Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-actions">
+                            <button class="btn btn-outline-primary w-100 mb-2" id="adjustStockBtn">
+                                <i class="fas fa-boxes"></i> Adjust Stock
+                            </button>
+                            <button class="btn btn-outline-primary w-100 mb-2" id="addDiscountBtn">
+                                <i class="fas fa-percent"></i> Add Discount
+                            </button>
+                            <button class="btn btn-outline-primary w-100 mb-2" id="duplicateBtn">
+                                <i class="fas fa-copy"></i> Duplicate Product
+                            </button>
+                            <button class="btn btn-outline-primary w-100 mb-2" id="exportDataBtn">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                            <button class="btn btn-outline-primary w-100 mb-2" id="viewInStoreBtn">
+                                <i class="fas fa-external-link-alt"></i> View in Store
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collections -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-folder"></i> Collections</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="collections-list">
+                            <div class="collection-item">
+                                <i class="fas fa-star text-warning"></i>
+                                <span>New Arrivals</span>
+                            </div>
+                            <div class="collection-item">
+                                <i class="fas fa-fire text-danger"></i>
+                                <span>Best Sellers</span>
+                            </div>
+                            <div class="collection-item">
+                                <i class="fas fa-gift text-primary"></i>
+                                <span>Festive Collection</span>
+                            </div>
+                            <div class="collection-item">
+                                <i class="fas fa-heart text-danger"></i>
+                                <span>Wedding Collection</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Products -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-link"></i> Related Products</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="related-products">
+                            <div class="related-product">
+                                <img src="https://picsum.photos/60/60?random=5"
+                                     class="rounded" alt="Related Product">
+                                <div class="product-info">
+                                    <div class="product-name">Midi Wrap Dress</div>
+                                    <div class="product-price">$1,599.00</div>
+                                </div>
+                            </div>
+                            <div class="related-product">
+                                <img src="https://picsum.photos/60/60?random=6"
+                                     class="rounded" alt="Related Product">
+                                <div class="product-info">
+                                    <div class="product-name">Silk Saree Blouse</div>
+                                    <div class="product-price">$3,499.00</div>
+                                </div>
+                            </div>
+                            <div class="related-product">
+                                <img src="https://picsum.photos/60/60?random=7"
+                                     class="rounded" alt="Related Product">
+                                <div class="product-info">
+                                    <div class="product-name">Traditional Kurta Set</div>
+                                    <div class="product-price">$4,999.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Metrics -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-bar"></i> Product Metrics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="metrics">
+                            <div class="metric-item">
+                                <div class="metric-icon views">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <div class="metric-value">2,458</div>
+                                    <div class="metric-label">Views</div>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon clicks">
+                                    <i class="fas fa-mouse-pointer"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <div class="metric-value">156</div>
+                                    <div class="metric-label">Clicks</div>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon conversion">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <div class="metric-value">6.3%</div>
+                                    <div class="metric-label">Conversion</div>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon rating">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <div class="metric-value">4.7/5</div>
+                                    <div class="metric-label">Rating</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Adjust Stock Modal -->
+<div class="modal fade" id="adjustStockModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Adjust Stock</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="adjustStockForm">
+                    <div class="mb-3">
+                        <label for="adjustmentType" class="form-label">Adjustment Type</label>
+                        <select class="form-select" id="adjustmentType">
+                            <option value="add">Add Stock</option>
+                            <option value="remove">Remove Stock</option>
+                            <option value="set">Set to Specific Amount</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="adjustmentAmount" class="form-label">Amount</label>
+                        <input type="number" class="form-control" id="adjustmentAmount" value="0" min="0">
+                    </div>
+                    <div class="mb-3">
+                        <label for="adjustmentReason" class="form-label">Reason</label>
+                        <textarea class="form-control" id="adjustmentReason" rows="3"
+                                  placeholder="Enter reason for stock adjustment..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveAdjustmentBtn">Save Adjustment</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this product? This action cannot be undone.</p>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="deleteConfirm">
+                    <label class="form-check-label" for="deleteConfirm">
+                        I understand this will permanently delete the product
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn" disabled>Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/AdetailsProduct.js"></script>
+} *@
+
+
+
+
+
+<div class="modal fade" id="detailsProductModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-eye me-2"></i>
+                    <span id="detailsModalTitle">Product Details</span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="detailsContent">
+                    <!-- Content will be loaded here -->
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-info" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2">Loading product details...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times"></i> Close
+                </button>
+                <button type="button" class="btn btn-primary" id="editFromDetailsBtn">
+                    <i class="fas fa-edit"></i> Edit Product
+                </button>
+                <button type="button" class="btn btn-danger" id="deleteFromDetailsBtn">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden template for details content -->
+<template id="detailsTemplate">
+    <div class="product-details">
+        <!-- Header with quick stats -->
+        <div class="details-header mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3 class="product-title" id="detailsProductName"></h3>
+                    <div class="product-meta">
+                        <span class="badge bg-primary me-2" id="detailsCategory"></span>
+                        <span class="badge bg-secondary me-2" id="detailsBrand"></span>
+                        <span class="badge bg-success me-2" id="detailsStatus"></span>
+                        <span class="badge bg-warning" id="detailsFeatured"></span>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="price-display">
+                        <div class="current-price h4" id="detailsCurrentPrice"></div>
+                        <div class="original-price text-muted text-decoration-line-through" id="detailsOriginalPrice"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Left Column - Images -->
+            <div class="col-lg-5">
+                <div class="product-images">
+                    <div class="main-image mb-3">
+                        <img id="detailsMainImage" class="img-fluid rounded"
+                             src="" alt="Product Image"
+                             onerror="this.src='https://via.placeholder.com/500x600?text=No+Image'">
+                    </div>
+                    <div class="image-thumbnails" id="detailsThumbnails">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats card mt-4">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Quick Stats</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6 mb-3">
+                                <div class="stat-value" id="detailsStock"></div>
+                                <div class="stat-label">In Stock</div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="stat-value" id="detailsSold"></div>
+                                <div class="stat-label">Total Sold</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-value" id="detailsViews"></div>
+                                <div class="stat-label">Views</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-value" id="detailsRating"></div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Details -->
+            <div class="col-lg-7">
+                <!-- Product Info Tabs -->
+                <nav>
+                    <div class="nav nav-tabs" id="detailsTabs" role="tablist">
+                        <button class="nav-link active" id="overview-tab" data-bs-toggle="tab"
+                                data-bs-target="#overview" type="button">
+                            <i class="fas fa-info-circle me-1"></i> Overview
+                        </button>
+                        <button class="nav-link" id="specs-tab" data-bs-toggle="tab"
+                                data-bs-target="#specs" type="button">
+                            <i class="fas fa-list me-1"></i> Specifications
+                        </button>
+                        <button class="nav-link" id="inventory-tab" data-bs-toggle="tab"
+                                data-bs-target="#inventory" type="button">
+                            <i class="fas fa-box me-1"></i> Inventory
+                        </button>
+                        <button class="nav-link" id="sales-tab" data-bs-toggle="tab"
+                                data-bs-target="#sales" type="button">
+                            <i class="fas fa-chart-line me-1"></i> Sales
+                        </button>
+                    </div>
+                </nav>
+
+                <div class="tab-content p-3 border border-top-0 rounded-bottom" id="detailsTabContent">
+                    <!-- Overview Tab -->
+                    <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                        <div class="mb-4">
+                            <h6>Description</h6>
+                            <p id="detailsDescription" class="text-muted"></p>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6>Tags</h6>
+                            <div id="detailsTags" class="tags-container"></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Basic Information</h6>
+                                <table class="table table-sm">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>SKU:</strong></td>
+                                            <td id="detailsSku"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Category:</strong></td>
+                                            <td id="detailsCategoryFull"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Brand:</strong></td>
+                                            <td id="detailsBrandFull"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Status:</strong></td>
+                                            <td id="detailsStatusFull"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Pricing</h6>
+                                <table class="table table-sm">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Price:</strong></td>
+                                            <td id="detailsPriceFull"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Discount:</strong></td>
+                                            <td id="detailsDiscountFull"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Cost Price:</strong></td>
+                                            <td id="detailsCostPrice"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Profit Margin:</strong></td>
+                                            <td id="detailsProfitMargin"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Specifications Tab -->
+                    <div class="tab-pane fade" id="specs" role="tabpanel">
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Material:</strong></td>
+                                    <td id="detailsMaterial"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Color:</strong></td>
+                                    <td id="detailsColor"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sizes Available:</strong></td>
+                                    <td id="detailsSizes"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Weight:</strong></td>
+                                    <td id="detailsWeight"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dimensions:</strong></td>
+                                    <td id="detailsDimensions"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Care Instructions:</strong></td>
+                                    <td id="detailsCareInstructions"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Season:</strong></td>
+                                    <td id="detailsSeason"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Style:</strong></td>
+                                    <td id="detailsStyle"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Inventory Tab -->
+                    <div class="tab-pane fade" id="inventory" role="tabpanel">
+                        <div class="inventory-summary mb-4">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body text-center">
+                                            <div class="h2" id="detailsTotalStock">0</div>
+                                            <div class="text-muted">Total Stock</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body text-center">
+                                            <div class="h2" id="detailsLowStock">0</div>
+                                            <div class="text-muted">Low Stock Items</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h6>Stock by Variant</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm" id="detailsVariantTable">
+                                <thead>
+                                    <tr>
+                                        <th>Variant</th>
+                                        <th>SKU</th>
+                                        <th>Stock</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Variants will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-3">
+                            <h6>Stock History</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm" id="detailsStockHistory">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Action</th>
+                                            <th>Quantity</th>
+                                            <th>Reason</th>
+                                            <th>User</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- History will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sales Tab -->
+                    <div class="tab-pane fade" id="sales" role="tabpanel">
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <div class="h4" id="detailsTotalSold">0</div>
+                                        <div class="text-muted">Total Sold</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <div class="h4" id="detailsRevenue">$0</div>
+                                        <div class="text-muted">Revenue</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <div class="h4" id="detailsAvgOrder">$0</div>
+                                        <div class="text-muted">Avg. Order Value</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <div class="h4" id="detailsConversion">0%</div>
+                                        <div class="text-muted">Conversion Rate</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h6>Recent Orders</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm" id="detailsRecentOrders">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Customer</th>
+                                        <th>Quantity</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Orders will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-3">
+                            <button class="btn btn-outline-primary btn-sm" id="viewAllOrders">
+                                <i class="fas fa-external-link-alt me-1"></i> View All Orders
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Created/Updated Info -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <small class="text-muted">
+                    <i class="far fa-calendar-plus me-1"></i>
+                    Created: <span id="detailsCreatedAt"></span>
+                </small>
+            </div>
+            <div class="col-md-6 text-end">
+                <small class="text-muted">
+                    <i class="far fa-calendar-check me-1"></i>
+                    Last Updated: <span id="detailsUpdatedAt"></span>
+                </small>
+            </div>
+        </div>
+    </div>
+</template>

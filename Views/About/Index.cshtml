@@ -1,0 +1,208 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "About Us - ClothShop";
+    ViewData["Description"] = "Learn about ClothShop's mission to deliver stylish, affordable clothing for everyone.";
+    ViewData["Keywords"] = "about ClothShop, our story, fashion brand, clothing store, mission";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+}
+
+<!-- Hero Section -->
+<section class="about-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-6 fw-bold">Pandit Fashion, Affordably</h1>
+                <p class="lead mt-3">Where style meets quality, and every garment is designed for real life.</p>
+                <a href="#our-story" class="btn btn-primary btn-lg mt-4 scroll-link">
+                    Discover Our Journey <i class="fas fa-arrow-down ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Story Section -->
+<section id="our-story" class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                         alt="Our fashion workshop"
+                         class="img-fluid rounded-3 shadow">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h2 class="section-title mb-4">Our Story</h2>
+                <p class="lead">Founded in 2020, ClothShop began as a small online store with big dreams.</p>
+                <p>Our founders noticed a gap in the market: trendy clothing that didn't break the bank. What started as a small collection of 50 essential pieces has grown into a fashion destination trusted by thousands.</p>
+                <p>Today, we serve fashion lovers across 45+ countries, but our core promise remains the same: <strong>style, quality, and value.</strong></p>
+                <div class="mt-5">
+                    <div class="row stats-row">
+                        <div class="col-4 text-center">
+                            <h3 class="counter fw-bold text-primary" data-target="50000">0</h3>
+                            <p class="text-muted">Happy Customers</p>
+                        </div>
+                        <div class="col-4 text-center">
+                            <h3 class="counter fw-bold text-primary" data-target="1200">0</h3>
+                            <p class="text-muted">Unique Designs</p>
+                        </div>
+                        <div class="col-4 text-center">
+                            <h3 class="counter fw-bold text-primary" data-target="98">0</h3>
+                            <p class="text-muted">% Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Values -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title">Our Mission & Values</h2>
+                <p class="lead">We're committed to transforming your wardrobe through these core principles:</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="value-card text-center p-4 h-100">
+                    <div class="value-icon mb-3">
+                        <i class="fas fa-star fa-3x text-warning"></i>
+                    </div>
+                    <h4 class="mb-3">Premium Quality</h4>
+                    <p>Every piece is crafted with attention to detail, using durable fabrics that stand the test of time.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="value-card text-center p-4 h-100">
+                    <div class="value-icon mb-3">
+                        <i class="fas fa-tags fa-3x text-success"></i>
+                    </div>
+                    <h4 class="mb-3">Affordable Prices</h4>
+                    <p>We believe great fashion should be accessible to everyone without compromising on quality.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="value-card text-center p-4 h-100">
+                    <div class="value-icon mb-3">
+                        <i class="fas fa-shipping-fast fa-3x text-primary"></i>
+                    </div>
+                    <h4 class="mb-3">Fast Delivery</h4>
+                    <p>Get your fashion fix quickly with our reliable and speedy shipping across the globe.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="value-card text-center p-4 h-100">
+                    <div class="value-icon mb-3">
+                        <i class="fas fa-headset fa-3x text-info"></i>
+                    </div>
+                    <h4 class="mb-3">24/7 Support</h4>
+                    <p>Our dedicated customer service team is always ready to assist you with any questions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Meet the Team -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title">Meet Our Team</h2>
+                <p class="lead">The passionate minds behind ClothShop</p>
+            </div>
+        </div>
+        <div class="row justify-content-center g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="team-card text-center">
+                    <div class="team-img mb-4">
+                        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                             alt="Alex Johnson"
+                             class="rounded-circle shadow">
+                    </div>
+                    <h4>Alex Johnson</h4>
+                    <p class="text-muted">CEO & Founder</p>
+                    <p>15+ years in fashion retail, passionate about making quality clothing accessible</p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-dark me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-dark me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-dark"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="team-card text-center">
+                    <div class="team-img mb-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                             alt="David Chen"
+                             class="rounded-circle shadow">
+                    </div>
+                    <h4>David Chen</h4>
+                    <p class="text-muted">Head of Design</p>
+                    <p>Award-winning designer focused on creating timeless pieces that transcend seasons.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-dark me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-dark me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-dark"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="team-card text-center">
+                    <div class="team-img mb-4">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                             alt="Sarah Miller"
+                             class="rounded-circle shadow">
+                    </div>
+                    <h4>Sarah Miller</h4>
+                    <p class="text-muted">Operations Director</p>
+                    <p>Ensuring smooth logistics and timely delivery to customers worldwide.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-dark me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-dark me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-dark"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="team-card text-center">
+                    <div class="team-img mb-4">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                             alt="Michael Brown"
+                             class="rounded-circle shadow">
+                    </div>
+                    <h4>Michael Brown</h4>
+                    <p class="text-muted">Customer Experience</p>
+                    <p>Dedicated to ensuring every customer has an exceptional shopping experience.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-dark me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-dark me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-dark"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/about.js" asp-append-version="true"></script>
+}
